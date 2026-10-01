@@ -1,0 +1,2296 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>مؤسسة أبشر للتنمية والتطوير</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2e8a84"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+  var LANG = 'ar';
+  try{ LANG = localStorage.getItem('abshr-lang') === 'en' ? 'en' : 'ar'; }catch(e){}
+  var EN = {"مؤسسة أبشر للتنمية والتطوير": "Absher Foundation for Development", "ابشر للتنمية والتطوير": "Absher Foundation for Development", "أدخل بيانات العضو، بعد الحفظ تقدر تضيف عضو ثاني.": "Enter the member's details. After saving you can add another member.", "أضاف": "added", "عدّل": "edited", "حذف": "Delete", "استورد": "imported", "أعلى مناطق السكن كثافة": "Top residence areas", "أفراد الأسرة": "Family size", "عدد أفراد الأسرة": "Family size", "أنت": "You", "ذكر": "Male", "أنثى": "Female", "ذكور": "Male", "إناث": "Female", "أي شخص ينشئ حساباً يظهر هنا بحالة «بانتظار الموافقة». اختر له «موظف» ليضيف أعضاء فقط، أو «مدير» ليرى السجل كاملاً.": "Anyone who creates an account appears here as “Pending approval”. Choose “Employee” to let them add members only, or “Admin” to see the full registry.", "إجمالي أفراد الأسر": "Total family members", "إجمالي الأعضاء": "Total members", "إزالة الصورة": "Remove photo", "إضافة عضو": "Add member", "إغلاق": "Close", "إلغاء": "Cancel", "إلى رقم": "To #", "من رقم": "From #", "إنشاء الحساب": "Create account", "ابحث بالاسم أو العمر أو رقم الهاتف أو المهنة...": "Search by name, age, phone or occupation...", "ابدأ بإضافة أول عضو للسجل، وراح تصير البيانات متاحة فوراً لفريقك للمشاهدة.": "Add the first member to the registry and it will be available to your team right away.", "ابدأ بإضافة أول عضو، أو انتظر الموظفين يبدأون بالإدخال.": "Add the first member, or wait for employees to start entering data.", "استيراد أعضاء من Excel": "Import members from Excel", "استيراد من Excel": "Import from Excel", "اسم الأم": "Mother's name", "الأعضاء": "Members", "الإحصائيات": "Statistics", "الاسم": "Name", "الاسم الكامل": "Full name", "البريد الإلكتروني": "Email", "الجنس": "Gender", "الرقم التسلسلي": "#", "الصورة الشخصية": "Personal photo", "العمر": "Age", "اللقب": "Surname", "المستخدمون": "Users", "المستخدمون والصلاحيات": "Users & permissions", "المهنة": "Occupation", "المواقع": "Locations", "الموقع": "Location", "المنطقة": "Area", "اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور».": "Enter your email first, then tap “Forgot password?”.", "البريد أو كلمة المرور غير صحيحة.": "Incorrect email or password.", "التخزين غير متاح بهذا العرض.": "Storage isn't available right now.", "التخزين غير متاح، جرب مرة ثانية.": "Storage isn't available, try again.", "التصدير غير متاح بهذا العرض.": "Export isn't available right now.", "انسحبت صلاحيتك — تواصل مع صاحب السجل.": "Your access was revoked — contact the registry owner.", "انقطع الاتصال بقاعدة البيانات، جرب تحديث الصفحة.": "Lost connection to the database. Try reloading the page.", "بانتظار الموافقة": "Pending approval", "بانتظار موافقة المدير": "Waiting for admin approval", "بدون اسم": "No name", "بدون تصنيف": "Unclassified", "بعد إنشاء الحساب ينتظر موافقة مدير السجل.": "After you sign up, an admin needs to approve your account.", "تأكد من اتصال الإنترنت ثم اضغط «تحقق مرة ثانية».": "Check your internet connection, then tap “Check again”.", "تأكيد الاستيراد": "Confirm import", "تأكيد الحذف": "Confirm delete", "تأكيد": "Confirm", "تاريخ الانتماء": "Join date", "تاريخ الميلاد": "Date of birth", "تحديد": "Select", "تحديد الكل": "Select all", "تحقق مرة ثانية": "Check again", "تسجيل الخروج": "Sign out", "تسجيل الدخول": "Sign in", "تصدير Excel": "Export Excel", "تصدير المحتاجين متابعة": "Export needs follow-up", "تصدير لجوجل شيت (CSV)": "Export for Google Sheets (CSV)", "تعديل": "Edit", "تعديل عضو": "Edit member", "تعذر الاتصال": "Couldn't connect", "تعذر تحديث الصلاحية.": "Couldn't update the permission.", "تعذر تحميل التطبيق. تأكد من اتصال الإنترنت ثم أعد فتحه.": "Couldn't load the app. Check your internet connection and reopen it.", "تعذر تحميل الصورة.": "Couldn't load the photo.", "تعذر تحميل مكتبة Excel، جرب مرة ثانية.": "Couldn't load the Excel library, try again.", "تعذر تحميل مكتبة الاستيراد، جرب مرة ثانية.": "Couldn't load the import library, try again.", "تعذر تصدير الملف، جرب مرة ثانية.": "Couldn't export the file, try again.", "تعذر تنزيل النسخة الاحتياطية، جرب مرة ثانية.": "Couldn't download the backup, try again.", "تعذر حذف العضو، جرب مرة ثانية.": "Couldn't delete the member, try again.", "تعذر قراءة الملف — تأكد إنه Excel أو CSV صالح.": "Couldn't read the file — make sure it's a valid Excel or CSV file.", "تعذّر رفع الصور بهذا العرض، جرب مرة ثانية.": "Couldn't upload photos, try again.", "تم إنشاء حسابك. سيتمكن من الدخول بعد أن يوافق مدير السجل على طلبك.": "Your account was created. You'll be able to sign in once an admin approves your request.", "تم إيقاف حسابك": "Your account is suspended", "تم التواصل": "Contacted", "لم يتم التواصل": "Not contacted", "مؤكد": "Confirmed", "يحتاج متابعة": "Needs follow-up", "تم تحديث الصلاحية.": "Permission updated.", "تم حذف العضو.": "Member deleted.", "تم حفظ التعديل.": "Changes saved.", "تم حفظ بيانات العضو ✅": "Member saved ✅", "تمت إضافة العضو.": "Member added.", "تواصل مع مدير السجل لإعادة تفعيله.": "Contact the registry admin to reactivate it.", "توزيع الأعمار": "Age distribution", "جارٍ التحميل...": "Loading...", "جرب تغيّر كلمة البحث أو الفلاتر المحددة.": "Try a different search or change the filters.", "حالات التكرار المحتملة": "Possible duplicates", "حالات تكرار محتملة": "Possible duplicates", "حالة المتابعة": "Follow-up status", "حفظ": "Save", "حفظ العضو": "Save member", "رقم الهاتف": "Phone", "سجل التعديلات": "Activity log", "سجّل دخولك لإدارة سجل الأعضاء.": "Sign in to manage the member registry.", "صاحب السجل": "Owner", "صار خطأ أثناء الاستيراد — بعض الصفوف قد تكون انحفظت.": "An error occurred during import — some rows may have been saved.", "صار خطأ أثناء الحفظ، جرب مرة ثانية.": "Something went wrong while saving, try again.", "صار خطأ أثناء رفع الصورة، جرب مرة ثانية.": "Something went wrong while uploading the photo, try again.", "صار خطأ، جرّب مرة ثانية.": "Something went wrong, try again.", "صورة الهوية": "ID photo", "صورة الهوية إلزامية — ارفعها قبل الحفظ.": "An ID photo is required — upload it before saving.", "صيغة البريد الإلكتروني غير صحيحة.": "Invalid email address.", "طباعة": "Print", "عدد الإضافات حسب الموظف": "Entries per employee", "عدد الإناث": "Female", "عدد الذكور": "Male", "عندك حساب؟ سجّل الدخول": "Have an account? Sign in", "غير معروف": "Unknown", "كل المواقع": "All locations", "كل حالات المتابعة": "All follow-up statuses", "كل مناطق السكن": "All residence areas", "كلمة المرور": "Password", "كلمة المرور قصيرة، استخدم 6 أحرف على الأقل.": "Password is too short — use at least 6 characters.", "لا يوجد أعضاء بعد": "No members yet", "لا يوجد اتصال بالإنترنت.": "No internet connection.", "لازم يكون بالملف صف عناوين بنفس أسماء الأعمدة (الاسم، رقم الهاتف، اللقب...)؛ أي عمود غير معروف يتجاهل.": "The file needs a header row with the same column names (Name, Phone, Surname...). Unknown columns are ignored.", "ما عندك حساب؟ أنشئ حساباً جديداً": "No account? Create one", "ما في نتائج مطابقة": "No matching results", "ما فيه أعضاء بحالة \"يحتاج متابعة\" حالياً.": "No members currently need follow-up.", "ما لقيت صفوف صالحة بالملف — تأكد إن عمود \"الاسم\" موجود ومعبّى.": "No valid rows found — make sure the “Name” column exists and is filled in.", "ما فيه بيانات كافية لعرض إحصائيات.": "Not enough data to show statistics.", "ما فيه تعديلات مسجلة بعد.": "No activity yet.", "ما فيه حالات تكرار محتملة حالياً 👍": "No possible duplicates right now 👍", "ما فيه مستخدمين بعد.": "No users yet.", "محاولات كثيرة، انتظر قليلاً ثم جرّب.": "Too many attempts. Wait a moment and try again.", "مدير": "Admin", "مستخدم": "User", "مسجّل باسم": "Signed in as", "ملاحظات": "Notes", "منطقة السكن": "Residence area", "موجودة": "Yes", "موظف (إدخال فقط)": "Employee (entry only)", "موقوف": "Suspended", "نسخة احتياطية": "Backup", "نسيت كلمة المرور؟": "Forgot password?", "هذا البريد مسجّل مسبقاً، سجّل الدخول بدلاً من ذلك.": "This email is already registered — sign in instead.", "أرسلنا رابط تغيير كلمة المرور إلى بريدك. افحص البريد غير المرغوب (Spam) أيضاً.": "We sent a password reset link to your email. Check your spam folder too.", "مكرر": "Duplicate", "آخر تعديل:": "Last edited:", "عرض": "View", "*إلزامي": "*required", "اختياري": "optional", "اعضاء-ابشر.csv": "absher-members.csv", "اعضاء-ابشر.xlsx": "absher-members.xlsx", "يحتاج-متابعة.csv": "needs-follow-up.csv", "نسخة-احتياطية-": "backup-"};
+  var FRAG = [["تم تصدير ", "Exported "], [" عضو. للصور استخدم تصدير Excel.", " members. For photos, use Excel export."], [" عضو يحتاج متابعة.", " members needing follow-up."], ["تم تنزيل نسخة احتياطية كاملة (", "Downloaded a full backup ("], [" عضو).", " members)."], [" عضو مع الصور.", " members with photos."], ["تم استيراد ", "Imported "], [" عضو.", " members."], ["تم العثور على ", "Found "], [" صف صالح.", " valid rows."], [" منهم رقم هاتفهم موجود مسبقاً بالسجل)", " of them have a phone number already in the registry)"], ["⚠️ أنت أدخلت شخص بنفس الاسم أو رقم الهاتف قبل شوي («", "⚠️ You recently entered someone with the same name or phone («"], ["»). تأكد إنه مو نفس الشخص قبل ما تحفظ.", "»). Make sure it's not the same person before saving."], ["⚠️ محتمل عضو مكرر — موجود بالفعل: «", "⚠️ Possible duplicate — already exists: «"], [". تقدر تكمل الحفظ إذا متأكد إنه شخص مختلف.", ". You can still save if you're sure it's a different person."], ["مجموعة ", "Group "], [" سجلات متشابهة", " similar records"], [" صف إضافي", " more rows"], ["...و", "...and "], ["حذف «", "Delete «"], ["آخر تعديل: ", "Last edited: "], ["»؟", "»?"]];
+  FRAG.sort(function(a,b){ return b[0].length - a[0].length; });
+  window.LANG = LANG;
+  window.LOCALE = LANG === 'en' ? 'en-GB' : 'ar-IQ';
+  window.T = function(s){ return (LANG === 'en' && s && EN[s]) ? EN[s] : s; };
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  var FRAG_SEL = 'td[colspan],.last-edit,#toast,#ef-toast,.auth-msg,.dup-warning,#import-summary,#duplicates-list,.log-empty,#locked-text';
+  function trText(node){
+    var v = node.nodeValue; if(!v || !/[\u0600-\u06FF]/.test(v)) return;
+    var el = node.parentNode; if(!el || el.closest('[data-no-tr],script,style')) return;
+    var key = v.trim();
+    if(EN[key]){ node.nodeValue = v.replace(key, EN[key]); return; }
+    if(el.closest(FRAG_SEL)){
+      var out = v;
+      FRAG.forEach(function(f){ if(out.indexOf(f[0]) !== -1) out = out.split(f[0]).join(f[1]); });
+      if(out !== v) node.nodeValue = out;
+    }
+  }
+  var ATTRS = ['placeholder','aria-label','title','data-label'];
+  function trEl(el){
+    if(el.closest && el.closest('[data-no-tr]')) return;
+    ATTRS.forEach(function(a){ var v = el.getAttribute && el.getAttribute(a); if(v && EN[v.trim()]) el.setAttribute(a, EN[v.trim()]); });
+  }
+  function tr(root){
+    if(LANG !== 'en' || !root) return;
+    if(root.nodeType === 3){ trText(root); return; }
+    if(root.nodeType !== 1) return;
+    trEl(root);
+    root.querySelectorAll('*').forEach(trEl);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    var list = []; while((n = w.nextNode())) list.push(n);
+    list.forEach(trText);
+  }
+  function setupToggles(){
+    document.querySelectorAll('[data-lang-toggle]').forEach(function(b){
+      b.textContent = LANG === 'en' ? 'العربية' : 'English';
+      b.setAttribute('data-no-tr', '');
+      b.addEventListener('click', function(){
+        try{ localStorage.setItem('abshr-lang', LANG === 'en' ? 'ar' : 'en'); }catch(e){}
+        location.reload();
+      });
+    });
+    document.querySelectorAll('.js-logo').forEach(function(img){ img.src = window.ABSHR_LOGO; });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    setupToggles();
+    if(LANG !== 'en') return;
+    document.title = EN[document.title] || document.title;
+    tr(document.body);
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        if(m.type === 'characterData') trText(m.target);
+        else if(m.type === 'attributes') trEl(m.target);
+        else m.addedNodes.forEach(tr);
+      });
+    }).observe(document.body, { childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:ATTRS });
+  });
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style>
+  :root{
+    direction:rtl;
+    --bg:#f4f7f6;
+    --surface:#ffffff;
+    --surface-2:#eaf0ef;
+    --border:#d9e3e1;
+    --text:#2b3433;
+    --text-muted:#5e6b69;
+    --primary:#2e8a84;
+    --primary-hover:#236e69;
+    --primary-soft:#e2f1ef;
+    --accent:#bc7246;
+    --accent-soft:#f6e6dc;
+    --danger:#b3402f;
+    --danger-soft:#f8e6e1;
+    --danger-hover:#8f3324;
+    --shadow:0 1px 2px rgba(29,43,40,.06),0 10px 26px -14px rgba(29,43,40,.22);
+    --radius-sm:9px;
+    --radius-md:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1716;
+      --surface:#172120;
+      --surface-2:#1d2928;
+      --border:#2a3836;
+      --text:#edf3f2;
+      --text-muted:#98a8a5;
+      --primary:#52b5ad;
+      --primary-hover:#6cc6be;
+      --primary-soft:#163230;
+      --accent:#da9465;
+      --accent-soft:#35261c;
+      --danger:#e2897a;
+      --danger-soft:#372420;
+      --danger-hover:#eb9c8e;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1716;
+    --surface:#172120;
+    --surface-2:#1d2928;
+    --border:#2a3836;
+    --text:#edf3f2;
+    --text-muted:#98a8a5;
+    --primary:#52b5ad;
+    --primary-hover:#6cc6be;
+    --primary-soft:#163230;
+    --accent:#da9465;
+    --accent-soft:#35261c;
+    --danger:#e2897a;
+    --danger-soft:#372420;
+    --danger-hover:#eb9c8e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.5);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    direction:rtl;
+    text-align:right;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;
+    padding-inline:16px;
+    padding-block:24px 48px;
+    min-height:100dvh;
+  }
+  h1,h2,h3{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif; text-wrap:balance; margin:0}
+  .wrap{max-width:1040px;margin-inline:auto;display:flex;flex-direction:column;gap:22px}
+
+  /* header */
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+  header.top .title-block{display:flex;flex-direction:column;gap:6px}
+  header.top h1{font-size:1.55rem;font-weight:800;letter-spacing:.2px}
+  header.top p{margin:0;color:var(--text-muted);font-size:.92rem}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 13px;border-radius:999px;
+    font-size:.82rem;font-weight:600;
+    background:var(--primary-soft);color:var(--primary);
+    white-space:nowrap;
+  }
+  .badge.readonly{background:var(--accent-soft);color:var(--accent)}
+  .badge svg{width:14px;height:14px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);
+  }
+  .stat .icon-wrap{
+    width:38px;height:38px;border-radius:10px;background:var(--primary-soft);color:var(--primary);
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .stat .icon-wrap svg{width:19px;height:19px}
+  .stat .num{font-family:'Cairo',sans-serif;font-size:1.4rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+  .stat .label{font-size:.78rem;color:var(--text-muted)}
+  .stat-clickable{border:none;font:inherit;cursor:pointer;width:100%;text-align:start}
+  .stat-clickable:hover{border-color:var(--primary)}
+  .stat .icon-wrap.warn{background:#3a2a12;color:#f5c869}
+
+  /* toolbar */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .field-search{
+    position:relative;flex:1 1 220px;min-width:0;
+  }
+  .field-search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-muted);pointer-events:none}
+  .field-search input, .field-search input[type=text]{padding-inline-start:36px}
+  input[type=text],input[type=tel],input[type=number],input[type=date],input[type=email],input[type=password],select,textarea{
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    padding:10px 12px;
+    font:inherit;
+    color:var(--text);
+  }
+  input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{
+    outline:2px solid var(--primary);outline-offset:2px;
+  }
+  select.filter{flex:0 1 200px}
+  .serial-filter{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:.85rem}
+  .serial-filter input{width:84px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;font:inherit;color:var(--text)}
+  button{font:inherit;cursor:pointer;border:none}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:10px 16px;border-radius:var(--radius-sm);
+    font-weight:700;font-size:.9rem;
+    background:var(--primary);color:#fff;white-space:nowrap;
+    transition:background .15s ease;
+  }
+  .btn:hover{background:var(--primary-hover)}
+  .btn svg{width:16px;height:16px}
+  .btn.secondary{background:var(--surface-2);color:var(--text)}
+  .btn.secondary:hover{background:var(--border)}
+  .btn.danger{background:var(--danger);color:#fff}
+  .btn.danger:hover{background:var(--danger-hover)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  /* table */
+  .table-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow);overflow:hidden}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:900px}
+  thead th{
+    text-align:right;font-weight:700;font-size:.78rem;color:var(--text-muted);
+    padding:12px 14px;border-bottom:1px solid var(--border);white-space:nowrap;
+    background:var(--surface-2);
+  }
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--surface-2)}
+  td.name-cell{font-weight:700}
+  .last-edit{display:block;font-weight:400;font-size:.74rem;color:var(--text-muted);margin-top:2px}
+  td.muted{color:var(--text-muted)}
+  td.num{font-variant-numeric:tabular-nums}
+  td.notes-cell{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  td.actions{display:flex;gap:6px;justify-content:flex-end}
+  .icon-btn{
+    width:32px;height:32px;border-radius:8px;background:transparent;color:var(--text-muted);
+    display:inline-flex;align-items:center;justify-content:center;transition:.15s ease;
+  }
+  .icon-btn svg{width:16px;height:16px}
+  .icon-btn:hover{background:var(--surface-2);color:var(--text)}
+  .icon-btn.delete:hover{background:var(--danger-soft);color:var(--danger)}
+  .confirm-inline{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+  .confirm-inline span{font-size:.78rem;color:var(--danger);font-weight:600}
+  .confirm-inline button{padding:5px 10px;border-radius:7px;font-size:.78rem;font-weight:700}
+
+  .empty-state{padding:56px 24px;text-align:center;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .empty-state .icon-wrap{width:52px;height:52px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center}
+  .empty-state .icon-wrap svg{width:26px;height:26px}
+  .empty-state h3{color:var(--text);font-size:1.05rem}
+  .empty-state p{margin:0;font-size:.88rem;max-width:36ch}
+
+  /* toast */
+  #toast{
+    position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+    background:var(--text);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.85rem;font-weight:600;
+    box-shadow:var(--shadow);z-index:80;max-width:88vw;text-align:center;
+  }
+  :root[data-theme="dark"] #toast, :root:not([data-theme="light"]) #toast{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+  #toast.error{background:var(--danger);color:#fff;border:none}
+
+  /* modal */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(16,23,21,.5);display:flex;align-items:center;justify-content:center;
+    padding:20px;z-index:70;
+  }
+  .modal{
+    background:var(--surface);border-radius:var(--radius-md);box-shadow:var(--shadow);
+    width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow-y:auto;
+    padding:22px;display:flex;flex-direction:column;gap:16px;
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between}
+  .modal-head h2{font-size:1.15rem;font-weight:800}
+  .modal form{display:flex;flex-direction:column;gap:13px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  label{display:flex;flex-direction:column;gap:5px;font-size:.83rem;font-weight:600;color:var(--text-muted)}
+  .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+
+  .log-list{display:flex;flex-direction:column;gap:2px;max-height:60vh;overflow-y:auto}
+  .log-item{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--border)}
+  .log-item:last-child{border-bottom:none}
+  .log-item .icon-wrap{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--primary-soft);color:var(--primary)}
+  .log-item .icon-wrap svg{width:15px;height:15px}
+  .log-item.action-delete .icon-wrap{background:var(--danger-soft);color:var(--danger)}
+  .log-item .log-text{font-size:.88rem;line-height:1.5}
+  .log-item .log-text b{font-weight:700}
+  .log-item .log-time{font-size:.76rem;color:var(--text-muted);margin-top:1px}
+  .log-empty{padding:30px 10px;text-align:center;color:var(--text-muted);font-size:.9rem}
+
+  input[type=file]{font-size:.82rem}
+  .photo-preview{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .photo-preview img{width:44px;height:44px;border-radius:9px;object-fit:cover;border:1px solid var(--border)}
+  .photo-preview .icon-btn{width:26px;height:26px}
+  .avatar{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid var(--border);flex:none;background:var(--surface-2)}
+  .name-wrap{display:flex;align-items:center;gap:10px}
+  .id-link{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-weight:600;font-size:.82rem;text-decoration:none}
+
+  .dup-warning{background:#3a1414;border:1px solid #7a2020;color:#ff8080;padding:10px 12px;border-radius:10px;font-size:.85rem;line-height:1.6}
+  :root:not([data-theme="light"]) .dup-warning{background:#3a1414}
+  :root[data-theme="light"] .dup-warning{background:#fdeaea;border-color:#e37a7a;color:#a10000}
+
+  .dup-name{color:var(--danger)!important;font-weight:700}
+  .dup-tag{display:inline-block;margin-inline-start:6px;font-size:.72rem;font-weight:700;color:var(--danger);border:1px solid var(--danger);border-radius:999px;padding:1px 7px;vertical-align:middle}
+
+  .status-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+  .status-not_contacted{background:var(--surface-2);color:var(--text-muted)}
+  .status-contacted{background:#1e3a5f;color:#7db8ff}
+  .status-confirmed{background:#123a24;color:#4fd98a}
+  .status-needs_followup{background:#3a2a12;color:#f5c869}
+
+  .charts-grid{display:grid;gap:20px}
+  .chart-block h3{font-family:'Cairo',sans-serif;font-size:.95rem;margin:0 0 10px}
+  .bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.82rem}
+  .bar-row .bar-label{width:110px;flex:none;color:var(--text-muted);text-align:left;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-row .bar-track{flex:1;background:var(--surface-2);border-radius:6px;height:16px;position:relative;overflow:hidden}
+  .bar-row .bar-fill{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--primary);border-radius:6px}
+  .bar-row .bar-value{width:34px;flex:none;text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .import-preview{max-height:50vh;overflow-y:auto;border:1px solid var(--border);border-radius:10px;margin:10px 0}
+  .import-preview table{width:100%;border-collapse:collapse;font-size:.82rem}
+  .import-preview th, .import-preview td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:start;white-space:nowrap}
+
+  .dup-group{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .dup-group .dup-group-title{font-size:.8rem;color:var(--text-muted);margin-bottom:8px}
+  .dup-group table{width:100%;border-collapse:collapse;font-size:.85rem}
+  .dup-group th, .dup-group td{padding:5px 8px;text-align:start}
+  .dup-group th{color:var(--text-muted);font-weight:600;font-size:.78rem}
+  .dup-group tr+tr td{border-top:1px solid var(--border)}
+  .id-link:hover{text-decoration:underline}
+
+  @media (max-width:640px){
+    .grid-2{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+  }
+
+  @media (max-width:760px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    table{min-width:0}
+    tbody tr{margin:12px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 12px}
+    tbody tr:hover{background:transparent}
+    tbody td{border:none;padding:8px 0;display:flex;justify-content:space-between;gap:14px;text-align:left}
+    tbody td.name-cell{font-size:1rem;flex-direction:column;align-items:flex-start;gap:2px}
+    tbody td::before{content:attr(data-label);color:var(--text-muted);font-weight:600;font-size:.78rem;flex:none}
+    tbody td.name-cell::before{display:none}
+    tbody td.actions{justify-content:flex-end;padding-top:10px}
+    tbody td.notes-cell{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;text-align:right}
+    .table-scroll{overflow-x:visible}
+  }
+
+  [hidden]{display:none!important}
+
+  .select-col{width:34px}
+  td.select-cell{text-align:center}
+  td.select-cell input{width:16px;height:16px}
+
+  @media print{
+    header.top .badge, .stats, .toolbar, td.actions, th:last-child,
+    .select-col, td.select-cell,
+    #toast, .modal-backdrop{display:none!important}
+    body{background:#fff;padding:0}
+    .table-card{box-shadow:none;border:none}
+    table{min-width:0}
+    td, th{padding:6px 8px}
+    tr.print-hide{display:none!important}
+  }
+  .auth-card{max-width:400px;margin:60px auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:26px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+  .auth-card h1{font-size:1.35rem;font-weight:800}
+  .auth-card p{margin:0;color:var(--text-muted);font-size:.9rem;line-height:1.6}
+  .auth-card form{display:flex;flex-direction:column;gap:12px}
+  .auth-msg{padding:10px 12px;border-radius:10px;font-size:.86rem;line-height:1.6;background:var(--danger-soft);color:var(--danger)}
+  .auth-msg.ok{background:var(--primary-soft);color:var(--primary)}
+  .link-btn{background:none;border:none;color:var(--primary);font:inherit;font-weight:600;cursor:pointer;padding:4px 0;text-align:center}
+  .userbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--text-muted)}
+  .userbar b{color:var(--text)}
+  .users-list{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow-y:auto}
+  .user-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+  .user-row .u-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .user-row .u-mail{font-size:.8rem;color:var(--text-muted);direction:ltr;text-align:right;word-break:break-all}
+  .user-row select{width:auto}
+  .pending-dot{display:inline-block;min-width:18px;padding:0 6px;border-radius:999px;background:var(--danger);color:#fff;font-size:.72rem;font-weight:700;margin-inline-start:4px}
+  .brand{display:flex;align-items:center;gap:12px}
+  header.top .title-block.brand{flex-direction:row;align-items:center;gap:14px}
+  .brand-logo{width:auto;height:56px;flex:none}
+  .auth-card .brand-logo{height:96px;align-self:center}
+  .lang-btn{background:none;border:1px solid var(--border);color:var(--text-muted);border-radius:999px;padding:4px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+  .lang-btn:hover{color:var(--primary);border-color:var(--primary)}
+  .auth-top{display:flex;justify-content:flex-end}
+  html[lang="en"], html[lang="en"] body{direction:ltr!important;text-align:left!important}
+  html[lang="en"] :root{direction:ltr}
+  html[lang="en"] [style*="direction:rtl"]{direction:ltr!important}
+  html[lang="en"] [style*="text-align:right"]{text-align:left!important}
+  html[lang="en"] thead th{text-align:left}
+  html[lang="en"] .user-row .u-mail{text-align:left}
+  @media (max-width:760px){
+    html[lang="en"] tbody td{text-align:right}
+    html[lang="en"] tbody td.notes-cell{text-align:left}
+  }
+</style>
+
+<svg hidden="" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.3L18.4 9.9a2.1 2.1 0 0 0-3-3L5.3 17.3.4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"></path></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" fill="none"></circle><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.4" stroke="currentColor" stroke-width="1.6" fill="none"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6" fill="none"></circle><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path><circle cx="17.3" cy="8.3" r="2.3" stroke="currentColor" stroke-width="1.4" fill="none"></circle><path d="M15.6 14.4c2.5.4 4.3 2.4 4.3 5.1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"></path></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"></path><circle cx="12" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.4" fill="none"></circle></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="1.6" fill="none"></path></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3" stroke="currentColor" stroke-width="1.6" fill="none"></circle><path d="M12 7.5V12l3.2 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"></path><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"></path></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"></path><rect x="4" y="8" width="16" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"></rect><path d="M7 15h10v6H7Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"></path></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M11 20V4M18 20v-7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"></path></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"></path></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"></path><path d="M12 9.5v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="12" cy="17" r="1" fill="currentColor"></circle></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.4" stroke="currentColor" stroke-width="1.6" fill="none"></circle><path d="M4.8 20c0-3.7 3.1-6.2 7.2-6.2s7.2 2.5 7.2 6.2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></symbol>
+</svg>
+
+<div id="loading-view">
+  <div style="max-width:420px;margin:80px auto;text-align:center;color:var(--text-muted);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl">جارٍ التحميل...</div>
+</div>
+
+<div id="auth-view" hidden style="direction:rtl;padding-inline:16px">
+  <div class="auth-card">
+    <div class="auth-top"><button type="button" class="lang-btn" data-lang-toggle></button></div>
+    <img class="brand-logo js-logo" alt="">
+    <h1 style="text-align:center">مؤسسة أبشر للتنمية والتطوير</h1>
+    <p id="auth-sub">سجّل دخولك لإدارة سجل الأعضاء.</p>
+    <div class="auth-msg" id="auth-msg" hidden></div>
+    <form id="auth-form">
+      <label for="a-name" id="a-name-wrap" hidden>الاسم الكامل<input type="text" id="a-name" autocomplete="name"></label>
+      <label for="a-email">البريد الإلكتروني<input type="email" id="a-email" required autocomplete="email" dir="ltr"></label>
+      <label for="a-pass">كلمة المرور<input type="password" id="a-pass" required minlength="6" autocomplete="current-password" dir="ltr"></label>
+      <button type="submit" class="btn" id="auth-submit">تسجيل الدخول</button>
+    </form>
+    <button type="button" class="link-btn" id="auth-toggle">ما عندك حساب؟ أنشئ حساباً جديداً</button>
+    <button type="button" class="link-btn" id="auth-reset" style="font-weight:500;color:var(--text-muted)">نسيت كلمة المرور؟</button>
+  </div>
+</div>
+
+<div id="locked-view" hidden style="direction:rtl;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;padding-inline:16px">
+  <div class="auth-card" style="text-align:center">
+    <div class="auth-top"><button type="button" class="lang-btn" data-lang-toggle></button></div>
+    <img class="brand-logo js-logo" alt="">
+    <h1 id="locked-title">بانتظار موافقة المدير</h1>
+    <p id="locked-text">تم إنشاء حسابك. سيتمكن من الدخول بعد أن يوافق مدير السجل على طلبك.</p>
+    <button type="button" class="btn secondary" id="locked-refresh">تحقق مرة ثانية</button>
+    <button type="button" class="link-btn" data-logout>تسجيل الخروج</button>
+  </div>
+</div>
+
+<div id="employee-view" hidden style="direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px">
+  <div style="max-width:560px;margin-inline:auto;display:flex;flex-direction:column;gap:18px">
+    <header>
+      <div class="brand" style="margin-bottom:8px"><img class="brand-logo js-logo" alt=""><h1 style="font-family:'Cairo',sans-serif;font-size:1.35rem;font-weight:800;margin:0">مؤسسة أبشر للتنمية والتطوير</h1></div>
+      <p style="margin:0;color:var(--text-muted);font-size:.9rem">أدخل بيانات العضو، بعد الحفظ تقدر تضيف عضو ثاني.</p>
+      <div class="userbar" style="margin-top:8px"><span>مسجّل باسم <b class="me-name"></b></span><button type="button" class="link-btn" data-logout>تسجيل الخروج</button><button type="button" class="lang-btn" data-lang-toggle></button></div>
+    </header>
+    <form id="employee-form" style="display:flex;flex-direction:column;gap:13px">
+      <label for="ef-name">الاسم<input type="text" id="ef-name" required autocomplete="off"></label>
+      <div class="grid-2">
+        <label for="ef-surname">اللقب<input type="text" id="ef-surname" autocomplete="off"></label>
+        <label for="ef-mother">اسم الأم<input type="text" id="ef-mother" autocomplete="off"></label>
+      </div>
+      <div class="grid-2">
+        <label for="ef-gender">الجنس
+          <select id="ef-gender">
+            <option value="">—</option>
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </label>
+        <label for="ef-birth">تاريخ الميلاد<input type="date" id="ef-birth"></label>
+      </div>
+      <div class="grid-2">
+        <label for="ef-phone">رقم الهاتف<input type="tel" id="ef-phone" autocomplete="off"></label>
+        <label for="ef-family">عدد أفراد الأسرة<input type="text" inputmode="numeric" pattern="[0-9]*" id="ef-family" autocomplete="off"></label>
+      </div>
+      <div id="ef-dup-warning" class="dup-warning" hidden></div>
+      <div class="grid-2">
+        <label for="ef-area">منطقة السكن<input type="text" id="ef-area" autocomplete="off"></label>
+        <label for="ef-job">المهنة<input type="text" id="ef-job" autocomplete="off"></label>
+      </div>
+      <div class="grid-2">
+        <label for="ef-center">الموقع<input type="text" id="ef-center" autocomplete="off"></label>
+        <label for="ef-date">تاريخ الانتماء<input type="date" id="ef-date"></label>
+      </div>
+      <div class="grid-2">
+        <label for="ef-photo">الصورة الشخصية
+          <input type="file" id="ef-photo" accept="image/*">
+          <div class="photo-preview" id="ef-photo-preview" hidden><img id="ef-photo-preview-img" alt=""><button type="button" class="icon-btn" id="ef-photo-remove-btn" aria-label="إزالة الصورة"><svg><use href="#i-x"></use></svg></button></div>
+        </label>
+        <label for="ef-id-photo">صورة الهوية <span style="color:var(--danger)">*إلزامي</span>
+          <input type="file" id="ef-id-photo" accept="image/*">
+          <div class="photo-preview" id="ef-id-photo-preview" hidden><img id="ef-id-photo-preview-img" alt=""><button type="button" class="icon-btn" id="ef-id-photo-remove-btn" aria-label="إزالة الصورة"><svg><use href="#i-x"></use></svg></button></div>
+        </label>
+      </div>
+      <label for="ef-notes">ملاحظات<textarea id="ef-notes" rows="2"></textarea></label>
+      <div class="modal-actions">
+        <button type="submit" class="btn" id="ef-save-btn">حفظ العضو</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="admin-view" hidden>
+<div class="wrap">
+  <header class="top">
+    <div class="title-block brand">
+      <img class="brand-logo js-logo" alt="">
+      <div style="display:flex;flex-direction:column;gap:6px">
+      <h1>مؤسسة أبشر للتنمية والتطوير</h1>
+      <div class="userbar"><span>مسجّل باسم <b class="me-name"></b></span><button type="button" class="link-btn" data-logout>تسجيل الخروج</button><button type="button" class="lang-btn" data-lang-toggle></button></div>
+      </div>
+    </div>
+    <button type="button" class="btn secondary" id="users-btn"><svg><use href="#i-users"></use></svg>المستخدمون<span class="pending-dot" id="pending-dot" hidden></span></button>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="icon-wrap"><svg><use href="#i-users"></use></svg></div>
+      <div><div class="num" id="stat-total">0</div><div class="label">إجمالي الأعضاء</div></div>
+    </div>
+    <div class="stat">
+      <div class="icon-wrap"><svg><use href="#i-map"></use></svg></div>
+      <div><div class="num" id="stat-centers">0</div><div class="label">المواقع</div></div>
+    </div>
+    <div class="stat">
+      <div class="icon-wrap"><svg><use href="#i-home"></use></svg></div>
+      <div><div class="num" id="stat-family">0</div><div class="label">إجمالي أفراد الأسر</div></div>
+    </div>
+    <div class="stat">
+      <div class="icon-wrap"><svg><use href="#i-user"></use></svg></div>
+      <div><div class="num" id="stat-male">0</div><div class="label">عدد الذكور</div></div>
+    </div>
+    <div class="stat">
+      <div class="icon-wrap"><svg><use href="#i-user"></use></svg></div>
+      <div><div class="num" id="stat-female">0</div><div class="label">عدد الإناث</div></div>
+    </div>
+    <button type="button" class="stat stat-clickable" id="stat-duplicates-btn">
+      <div class="icon-wrap warn"><svg><use href="#i-alert"></use></svg></div>
+      <div><div class="num" id="stat-duplicates">0</div><div class="label">حالات تكرار محتملة</div></div>
+    </button>
+  </section>
+
+  <section class="toolbar">
+    <div class="field-search">
+      <svg><use href="#i-search"></use></svg>
+      <input type="text" id="search-input" placeholder="ابحث بالاسم أو العمر أو رقم الهاتف أو المهنة...">
+    </div>
+    <select class="filter" id="filter-select">
+      <option value="">كل المواقع</option>
+    </select>
+    <select class="filter" id="filter-area-select">
+      <option value="">كل مناطق السكن</option>
+    </select>
+    <select class="filter" id="filter-status-select">
+      <option value="">كل حالات المتابعة</option>
+      <option value="not_contacted">لم يتم التواصل</option>
+      <option value="contacted">تم التواصل</option>
+      <option value="confirmed">مؤكد</option>
+      <option value="needs_followup">يحتاج متابعة</option>
+    </select>
+    <div class="serial-filter">
+      <input type="number" id="filter-serial-from" min="1" placeholder="من رقم">
+      <span>—</span>
+      <input type="number" id="filter-serial-to" min="1" placeholder="إلى رقم">
+    </div>
+    <button class="btn secondary" id="log-btn"><svg><use href="#i-clock"></use></svg>سجل التعديلات</button>
+    <button class="btn secondary" id="charts-btn"><svg><use href="#i-chart"></use></svg>الإحصائيات</button>
+    <button class="btn secondary" id="import-btn"><svg><use href="#i-upload"></use></svg>استيراد من Excel</button>
+    <input type="file" id="import-file-input" accept=".xlsx,.xls,.csv" hidden>
+    <button class="btn secondary" id="export-excel-btn"><svg><use href="#i-file"></use></svg>تصدير Excel</button>
+    <button class="btn secondary" id="export-csv-btn"><svg><use href="#i-file"></use></svg>تصدير لجوجل شيت (CSV)</button>
+    <button class="btn secondary" id="print-btn"><svg><use href="#i-print"></use></svg>طباعة</button>
+    <button class="btn secondary" id="backup-btn"><svg><use href="#i-file"></use></svg>نسخة احتياطية</button>
+    <button class="btn secondary" id="export-followup-btn"><svg><use href="#i-file"></use></svg>تصدير المحتاجين متابعة</button>
+    <button class="btn" id="add-btn"><svg><use href="#i-plus"></use></svg>إضافة عضو</button>
+  </section>
+
+  <section class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="select-col"><input type="checkbox" id="select-all-checkbox" title="تحديد الكل"></th>
+            <th>الرقم التسلسلي</th>
+            <th>الاسم</th>
+            <th>اللقب</th>
+            <th>اسم الأم</th>
+            <th>الجنس</th>
+            <th>رقم الهاتف</th>
+            <th>منطقة السكن</th>
+            <th>المهنة</th>
+            <th>أفراد الأسرة</th>
+            <th>الموقع</th>
+            <th>تاريخ الميلاد</th>
+            <th>العمر</th>
+            <th>تاريخ الانتماء</th>
+            <th>صورة الهوية</th>
+            <th>حالة المتابعة</th>
+            <th>ملاحظات</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="empty-state" hidden="">
+      <div class="icon-wrap"><svg><use href="#i-users"></use></svg></div>
+      <h3 id="empty-title">لا يوجد أعضاء بعد</h3>
+      <p id="empty-text">ابدأ بإضافة أول عضو للسجل، وراح تصير البيانات متاحة فوراً لفريقك للمشاهدة.</p>
+      <button class="btn" id="empty-add-btn"><svg><use href="#i-plus"></use></svg>إضافة عضو</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden=""></div>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden="">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title">إضافة عضو</h2>
+      <button class="icon-btn" id="close-modal-btn" aria-label="إغلاق"><svg><use href="#i-x"></use></svg></button>
+    </div>
+    <form id="member-form">
+      <label for="f-name">الاسم<input type="text" id="f-name" required="" autocomplete="off"></label>
+      <div class="grid-2">
+        <label for="f-surname">اللقب<input type="text" id="f-surname" autocomplete="off"></label>
+        <label for="f-mother">اسم الأم<input type="text" id="f-mother" autocomplete="off"></label>
+      </div>
+      <div class="grid-2">
+        <label for="f-gender">الجنس
+          <select id="f-gender">
+            <option value="">—</option>
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </label>
+        <label for="f-birth">تاريخ الميلاد<input type="date" id="f-birth"></label>
+      </div>
+      <div class="grid-2">
+        <label for="f-phone">رقم الهاتف<input type="tel" id="f-phone" autocomplete="off"></label>
+        <label for="f-family">عدد أفراد الأسرة<input type="text" inputmode="numeric" pattern="[0-9]*" id="f-family" autocomplete="off"></label>
+      </div>
+      <div class="grid-2">
+        <label for="f-area">منطقة السكن<input type="text" id="f-area" autocomplete="off"></label>
+        <label for="f-job">المهنة<input type="text" id="f-job" autocomplete="off"></label>
+      </div>
+      <div class="grid-2">
+        <label for="f-center">الموقع
+          <input type="text" id="f-center" list="centers-datalist" autocomplete="off">
+          <datalist id="centers-datalist"></datalist>
+        </label>
+        <label for="f-date">تاريخ الانتماء<input type="date" id="f-date"></label>
+      </div>
+      <label for="f-status">حالة المتابعة
+        <select id="f-status">
+          <option value="">—</option>
+          <option value="not_contacted">لم يتم التواصل</option>
+          <option value="contacted">تم التواصل</option>
+          <option value="confirmed">مؤكد</option>
+          <option value="needs_followup">يحتاج متابعة</option>
+        </select>
+      </label>
+      <div id="dup-warning" class="dup-warning" hidden></div>
+      <div class="grid-2">
+        <label for="f-photo">الصورة الشخصية
+          <input type="file" id="f-photo" accept="image/*">
+          <div class="photo-preview" id="photo-preview" hidden><img id="photo-preview-img" alt=""><button type="button" class="icon-btn" id="photo-remove-btn" aria-label="إزالة الصورة"><svg><use href="#i-x"></use></svg></button></div>
+        </label>
+        <label for="f-id-photo">صورة الهوية <span style="color:var(--danger)">*إلزامي</span>
+          <input type="file" id="f-id-photo" accept="image/*">
+          <div class="photo-preview" id="id-photo-preview" hidden><img id="id-photo-preview-img" alt=""><button type="button" class="icon-btn" id="id-photo-remove-btn" aria-label="إزالة الصورة"><svg><use href="#i-x"></use></svg></button></div>
+        </label>
+      </div>
+      <label for="f-notes">ملاحظات<textarea id="f-notes" rows="2"></textarea></label>
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" id="cancel-btn">إلغاء</button>
+        <button type="submit" class="btn" id="save-btn">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="users-backdrop" hidden="">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="users-title" style="max-width:560px">
+    <div class="modal-head">
+      <h2 id="users-title">المستخدمون والصلاحيات</h2>
+      <button class="icon-btn" id="close-users-btn" aria-label="إغلاق"><svg><use href="#i-x"></use></svg></button>
+    </div>
+    <p style="margin:0 0 12px;color:var(--text-muted);font-size:.86rem;line-height:1.6">أي شخص ينشئ حساباً يظهر هنا بحالة «بانتظار الموافقة». اختر له «موظف» ليضيف أعضاء فقط، أو «مدير» ليرى السجل كاملاً.</p>
+    <div class="users-list" id="users-list"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="log-backdrop" hidden="">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="log-title">
+    <div class="modal-head">
+      <h2 id="log-title">سجل التعديلات</h2>
+      <button class="icon-btn" id="close-log-btn" aria-label="إغلاق"><svg><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="log-list" id="log-list"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="charts-backdrop" hidden="">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="charts-title" style="max-width:560px">
+    <div class="modal-head">
+      <h2 id="charts-title">الإحصائيات</h2>
+      <button class="icon-btn" id="close-charts-btn" aria-label="إغلاق"><svg><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="charts-grid" id="charts-grid"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="duplicates-backdrop" hidden="">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="duplicates-title" style="max-width:600px">
+    <div class="modal-head">
+      <h2 id="duplicates-title">حالات التكرار المحتملة</h2>
+      <button class="icon-btn" id="close-duplicates-btn" aria-label="إغلاق"><svg><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="log-list" id="duplicates-list"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="import-backdrop" hidden="">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="import-title" style="max-width:640px">
+    <div class="modal-head">
+      <h2 id="import-title">استيراد أعضاء من Excel</h2>
+      <button class="icon-btn" id="close-import-btn" aria-label="إغلاق"><svg><use href="#i-x"></use></svg></button>
+    </div>
+    <p style="margin:0;color:var(--text-muted);font-size:.85rem">لازم يكون بالملف صف عناوين بنفس أسماء الأعمدة (الاسم، رقم الهاتف، اللقب...)؛ أي عمود غير معروف يتجاهل.</p>
+    <div id="import-summary" style="font-size:.88rem"></div>
+    <div class="import-preview" id="import-preview" hidden></div>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary" id="import-cancel-btn">إلغاء</button>
+      <button type="button" class="btn" id="import-confirm-btn" hidden>تأكيد الاستيراد</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>window.ABSHR_LOGO="data:image/png;base64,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";</script>
+<script id="members-data" type="application/json">{}</script>
+<script>
+(function(){
+  "use strict";
+
+  var firebaseConfig = {
+    apiKey: "AIzaSyCCa7F9GsM9LIsO6dzVqoN-VLWBgxshDvA",
+    authDomain: "abshr-members.firebaseapp.com",
+    projectId: "abshr-members",
+    storageBucket: "abshr-members.firebasestorage.app",
+    messagingSenderId: "492314000173",
+    appId: "1:492314000173:web:8d7886ae4974ba2697b1a4"
+  };
+
+  var legacyDataScript = document.getElementById('members-data');
+  var legacySeed = { members: [], log: [] };
+  try {
+    var parsed = JSON.parse(legacyDataScript.textContent || '{}');
+    if(Array.isArray(parsed)){ legacySeed.members = parsed; }
+    else {
+      legacySeed.members = Array.isArray(parsed.members) ? parsed.members : [];
+      legacySeed.log = Array.isArray(parsed.log) ? parsed.log : [];
+    }
+  } catch(e){}
+
+  var members = [];
+  var log = [];
+  var dbAPI = null;
+  var assetsAPI = null;
+  var downloadsAPI = null;
+  var userAPI = null;
+  var editorName = 'مستخدم';
+  var myUid = null;
+  var isOwnerFlag = false; // admin-or-owner: sees the full dashboard
+  var selectedIds = {};
+  var pendingPhotoFile = null;
+  var pendingIdPhotoFile = null;
+  var removePhotoFlag = false;
+  var removeIdPhotoFlag = false;
+  var editingId = null;
+  var pendingDeleteId = null;
+  var toastTimer = null;
+  var membersUnsub = null;
+  var logUnsub = null;
+
+  var loadingView = document.getElementById('loading-view');
+  var lockedView = document.getElementById('locked-view');
+  var employeeView = document.getElementById('employee-view');
+  var adminView = document.getElementById('admin-view');
+
+  var els = {
+    statTotal: document.getElementById('stat-total'),
+    statCenters: document.getElementById('stat-centers'),
+    statFamily: document.getElementById('stat-family'),
+    statMale: document.getElementById('stat-male'),
+    statFemale: document.getElementById('stat-female'),
+    statDuplicatesBtn: document.getElementById('stat-duplicates-btn'),
+    statDuplicates: document.getElementById('stat-duplicates'),
+    duplicatesBackdrop: document.getElementById('duplicates-backdrop'),
+    closeDuplicatesBtn: document.getElementById('close-duplicates-btn'),
+    duplicatesList: document.getElementById('duplicates-list'),
+    search: document.getElementById('search-input'),
+    filter: document.getElementById('filter-select'),
+    filterArea: document.getElementById('filter-area-select'),
+    serialFrom: document.getElementById('filter-serial-from'),
+    serialTo: document.getElementById('filter-serial-to'),
+    addBtn: document.getElementById('add-btn'),
+    emptyAddBtn: document.getElementById('empty-add-btn'),
+    rows: document.getElementById('rows'),
+    emptyState: document.getElementById('empty-state'),
+    emptyTitle: document.getElementById('empty-title'),
+    emptyText: document.getElementById('empty-text'),
+    toast: document.getElementById('toast'),
+    backdrop: document.getElementById('modal-backdrop'),
+    modalTitle: document.getElementById('modal-title'),
+    closeModalBtn: document.getElementById('close-modal-btn'),
+    cancelBtn: document.getElementById('cancel-btn'),
+    saveBtn: document.getElementById('save-btn'),
+    form: document.getElementById('member-form'),
+    fName: document.getElementById('f-name'),
+    fSurname: document.getElementById('f-surname'),
+    fMother: document.getElementById('f-mother'),
+    fGender: document.getElementById('f-gender'),
+    fPhone: document.getElementById('f-phone'),
+    fFamily: document.getElementById('f-family'),
+    fArea: document.getElementById('f-area'),
+    fJob: document.getElementById('f-job'),
+    fCenter: document.getElementById('f-center'),
+    fDate: document.getElementById('f-date'),
+    fBirth: document.getElementById('f-birth'),
+    fStatus: document.getElementById('f-status'),
+    dupWarning: document.getElementById('dup-warning'),
+    fNotes: document.getElementById('f-notes'),
+    fPhoto: document.getElementById('f-photo'),
+    photoPreview: document.getElementById('photo-preview'),
+    photoPreviewImg: document.getElementById('photo-preview-img'),
+    photoRemoveBtn: document.getElementById('photo-remove-btn'),
+    fIdPhoto: document.getElementById('f-id-photo'),
+    idPhotoPreview: document.getElementById('id-photo-preview'),
+    idPhotoPreviewImg: document.getElementById('id-photo-preview-img'),
+    idPhotoRemoveBtn: document.getElementById('id-photo-remove-btn'),
+    centersList: document.getElementById('centers-datalist'),
+    filterStatus: document.getElementById('filter-status-select'),
+    logBtn: document.getElementById('log-btn'),
+    selectAllCheckbox: document.getElementById('select-all-checkbox'),
+    exportExcelBtn: document.getElementById('export-excel-btn'),
+    exportCsvBtn: document.getElementById('export-csv-btn'),
+    printBtn: document.getElementById('print-btn'),
+    backupBtn: document.getElementById('backup-btn'),
+    exportFollowupBtn: document.getElementById('export-followup-btn'),
+    logBackdrop: document.getElementById('log-backdrop'),
+    closeLogBtn: document.getElementById('close-log-btn'),
+    logList: document.getElementById('log-list'),
+    chartsBtn: document.getElementById('charts-btn'),
+    chartsBackdrop: document.getElementById('charts-backdrop'),
+    closeChartsBtn: document.getElementById('close-charts-btn'),
+    chartsGrid: document.getElementById('charts-grid'),
+    importBtn: document.getElementById('import-btn'),
+    importFileInput: document.getElementById('import-file-input'),
+    importBackdrop: document.getElementById('import-backdrop'),
+    closeImportBtn: document.getElementById('close-import-btn'),
+    importSummary: document.getElementById('import-summary'),
+    importPreview: document.getElementById('import-preview'),
+    importCancelBtn: document.getElementById('import-cancel-btn'),
+    importConfirmBtn: document.getElementById('import-confirm-btn')
+  };
+
+  var empEls = {
+    form: document.getElementById('employee-form'),
+    saveBtn: document.getElementById('ef-save-btn'),
+    name: document.getElementById('ef-name'),
+    surname: document.getElementById('ef-surname'),
+    mother: document.getElementById('ef-mother'),
+    gender: document.getElementById('ef-gender'),
+    phone: document.getElementById('ef-phone'),
+    dupWarning: document.getElementById('ef-dup-warning'),
+    family: document.getElementById('ef-family'),
+    area: document.getElementById('ef-area'),
+    job: document.getElementById('ef-job'),
+    center: document.getElementById('ef-center'),
+    date: document.getElementById('ef-date'),
+    birth: document.getElementById('ef-birth'),
+    notes: document.getElementById('ef-notes'),
+    photo: document.getElementById('ef-photo'),
+    photoPreview: document.getElementById('ef-photo-preview'),
+    photoPreviewImg: document.getElementById('ef-photo-preview-img'),
+    photoRemoveBtn: document.getElementById('ef-photo-remove-btn'),
+    idPhoto: document.getElementById('ef-id-photo'),
+    idPhotoPreview: document.getElementById('ef-id-photo-preview'),
+    idPhotoPreviewImg: document.getElementById('ef-id-photo-preview-img'),
+    idPhotoRemoveBtn: document.getElementById('ef-id-photo-remove-btn')
+  };
+  var empPendingPhoto = null;
+  var mySessionSubmissions = [];
+  var empPendingIdPhoto = null;
+
+  var photoCache = {};
+  function loadPhoto(id){
+    if(!id) return Promise.resolve('');
+    if(photoCache[id]) return photoCache[id];
+    photoCache[id] = dbAPI.collection('photos').doc(id).get().then(function(d){
+      return d.exists ? (d.data().data || '') : '';
+    }).catch(function(){ delete photoCache[id]; return ''; });
+    return photoCache[id];
+  }
+  function hydratePhotos(root){
+    root.querySelectorAll('img[data-photo]').forEach(function(img){
+      loadPhoto(img.getAttribute('data-photo')).then(function(src){ if(src) img.src = src; });
+    });
+  }
+  function dataUrlToBlob(dataUrl){
+    return fetch(dataUrl).then(function(r){ return r.blob(); });
+  }
+  function openPhoto(id){
+    var w = window.open('', '_blank');
+    loadPhoto(id).then(function(src){
+      if(!src){ if(w) w.close(); showToast('تعذر تحميل الصورة.', 'error'); return; }
+      return dataUrlToBlob(src).then(function(b){
+        var url = URL.createObjectURL(b);
+        if(w) w.location.href = url; else window.location.href = url;
+      });
+    });
+  }
+  function compressImage(file, maxDim, quality){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = function(){
+        var img = new Image();
+        img.onerror = reject;
+        img.onload = function(){
+          var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          var q = quality, out = c.toDataURL('image/jpeg', q);
+          while(out.length > 700000 && q > 0.35){ q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+          resolve(out);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function makeAssetsAPI(){
+    return {
+      upload: function(file){
+        return compressImage(file, 1400, 0.75).then(function(dataUrl){
+          return dbAPI.collection('photos').add({ data: dataUrl, by: myUid, at: new Date().toISOString() });
+        }).then(function(ref){ return { id: ref.id }; });
+      }
+    };
+  }
+  function makeDownloadsAPI(){
+    return {
+      save: function(opts){
+        var blob = opts.data instanceof Blob ? opts.data : new Blob([opts.data], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = opts.filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        return Promise.resolve();
+      }
+    };
+  }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function fmtDate(d){
+    if(!d) return '—';
+    var parts = String(d).split('-');
+    if(parts.length !== 3) return d;
+    try{
+      var dt = new Date(Date.UTC(+parts[0], +parts[1]-1, +parts[2]));
+      return dt.toLocaleDateString(LOCALE, {year:'numeric',month:'long',day:'numeric', timeZone:'UTC'});
+    }catch(e){ return d; }
+  }
+
+  function calcAge(d){
+    if(!d) return null;
+    var parts = String(d).split('-');
+    if(parts.length !== 3) return null;
+    try{
+      var birth = new Date(Date.UTC(+parts[0], +parts[1]-1, +parts[2]));
+      var now = new Date();
+      var age = now.getUTCFullYear() - birth.getUTCFullYear();
+      var mDiff = now.getUTCMonth() - birth.getUTCMonth();
+      if(mDiff < 0 || (mDiff === 0 && now.getUTCDate() < birth.getUTCDate())) age--;
+      return age >= 0 ? age : null;
+    }catch(e){ return null; }
+  }
+
+  function fmtDateTime(iso){
+    if(!iso) return '—';
+    try{
+      return new Date(iso).toLocaleString(LOCALE, {year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    }catch(e){ return iso; }
+  }
+
+  function logEntry(action, memberName, by){
+    return { action: action, memberName: memberName, by: by, at: new Date().toISOString() };
+  }
+
+  function showToast(msg, kind){
+    els.toast.textContent = msg;
+    els.toast.className = kind === 'error' ? 'error' : '';
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.hidden = true; }, 3200);
+  }
+
+  function showEmpToast(msg, kind){
+    // Employees see the same toast element only if the admin view is
+    // hidden's toast isn't in scope for them; use a lightweight alert-style
+    // banner appended to the employee form instead.
+    var el = document.getElementById('ef-toast');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'ef-toast';
+      el.style.cssText = 'padding:10px 14px;border-radius:10px;font-size:.88rem;font-weight:600';
+      empEls.form.parentNode.insertBefore(el, empEls.form);
+    }
+    el.textContent = msg;
+    el.style.background = kind === 'error' ? 'var(--danger-soft)' : 'var(--primary-soft)';
+    el.style.color = kind === 'error' ? 'var(--danger)' : 'var(--primary)';
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    setTimeout(function(){ if(el) el.hidden = true; }, 3200);
+  }
+
+  // ---------- Admin dashboard (unchanged look, db-backed data) ----------
+
+  var STATUS_LABELS = {
+    not_contacted: 'لم يتم التواصل',
+    contacted: 'تم التواصل',
+    confirmed: 'مؤكد',
+    needs_followup: 'يحتاج متابعة'
+  };
+
+  function distinctCenters(){
+    var set = {};
+    members.forEach(function(m){ if(m.votingCenter) set[m.votingCenter] = true; });
+    return Object.keys(set).sort(function(a,b){ return a.localeCompare(b,'ar'); });
+  }
+
+  function distinctAreas(){
+    var set = {};
+    members.forEach(function(m){ if(m.residenceArea) set[m.residenceArea] = true; });
+    return Object.keys(set).sort(function(a,b){ return a.localeCompare(b,'ar'); });
+  }
+
+  function updateFilterOptions(){
+    var centers = distinctCenters();
+    var current = els.filter.value;
+    els.filter.innerHTML = '<option value="">كل المواقع</option>' +
+      centers.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join('');
+    if(centers.indexOf(current) !== -1) els.filter.value = current;
+    els.centersList.innerHTML = centers.map(function(c){ return '<option value="'+esc(c)+'">'; }).join('');
+
+    var areas = distinctAreas();
+    var currentArea = els.filterArea.value;
+    els.filterArea.innerHTML = '<option value="">كل مناطق السكن</option>' +
+      areas.map(function(a){ return '<option value="'+esc(a)+'">'+esc(a)+'</option>'; }).join('');
+    if(areas.indexOf(currentArea) !== -1) els.filterArea.value = currentArea;
+  }
+
+  function findDuplicateGroups(){
+    var parent = members.map(function(_, i){ return i; });
+    function find(i){ while(parent[i] !== i){ i = parent[i]; } return i; }
+    function union(a, b){ var ra = find(a), rb = find(b); if(ra !== rb) parent[ra] = rb; }
+    var phoneMap = {}, nameMap = {};
+    members.forEach(function(m, i){
+      var phone = (m.phone || '').trim();
+      var name = (m.name || '').trim().toLowerCase();
+      if(phone){ if(phoneMap[phone] !== undefined) union(i, phoneMap[phone]); else phoneMap[phone] = i; }
+      if(name){ if(nameMap[name] !== undefined) union(i, nameMap[name]); else nameMap[name] = i; }
+    });
+    var groups = {};
+    members.forEach(function(m, i){
+      var root = find(i);
+      (groups[root] = groups[root] || []).push(i);
+    });
+    return Object.keys(groups).map(function(k){ return groups[k]; }).filter(function(g){ return g.length > 1; });
+  }
+
+  var duplicateMemberIds = {};
+
+  function updateStats(){
+    els.statTotal.textContent = members.length;
+    els.statCenters.textContent = distinctCenters().length;
+    var fam = members.reduce(function(sum,m){ return sum + (parseInt(m.familySize,10) || 0); }, 0);
+    els.statFamily.textContent = fam;
+    els.statMale.textContent = members.filter(function(m){ return m.gender === 'male'; }).length;
+    els.statFemale.textContent = members.filter(function(m){ return m.gender === 'female'; }).length;
+    var groups = findDuplicateGroups();
+    els.statDuplicates.textContent = groups.length;
+    duplicateMemberIds = {};
+    groups.forEach(function(g){ g.forEach(function(i){ duplicateMemberIds[members[i].id] = true; }); });
+  }
+
+  function filteredMembers(){
+    var q = (els.search.value || '').trim().toLowerCase();
+    var centerFilter = els.filter.value;
+    var areaFilter = els.filterArea.value;
+    var serialFrom = els.serialFrom.value === '' ? null : parseInt(els.serialFrom.value, 10);
+    var serialTo = els.serialTo.value === '' ? null : parseInt(els.serialTo.value, 10);
+    var statusFilter = els.filterStatus.value;
+    return members.filter(function(m){
+      if(centerFilter && m.votingCenter !== centerFilter) return false;
+      if(areaFilter && m.residenceArea !== areaFilter) return false;
+      if(statusFilter && (m.status || '') !== statusFilter) return false;
+      if(serialFrom != null || serialTo != null){
+        var serial = members.indexOf(m) + 1;
+        if(serialFrom != null && serial < serialFrom) return false;
+        if(serialTo != null && serial > serialTo) return false;
+      }
+      if(!q) return true;
+      var age = calcAge(m.birthDate);
+      return (m.name||'').toLowerCase().indexOf(q) !== -1 ||
+             (m.phone||'').toLowerCase().indexOf(q) !== -1 ||
+             (m.residenceArea||'').toLowerCase().indexOf(q) !== -1 ||
+             (m.occupation||'').toLowerCase().indexOf(q) !== -1 ||
+             (age != null && String(age).indexOf(q) !== -1);
+    });
+  }
+
+  function rowHTML(m, serial){
+    if(pendingDeleteId === m.id){
+      return '<tr>' +
+        '<td class="name-cell" colspan="17">حذف «'+esc(m.name||'بدون اسم')+'»؟</td>' +
+        '<td class="actions">' +
+          '<div class="confirm-inline">' +
+            '<button type="button" class="btn secondary" data-cancel-delete="'+m.id+'">إلغاء</button>' +
+            '<button type="button" class="btn danger" data-confirm-delete="'+m.id+'">تأكيد الحذف</button>' +
+          '</div>' +
+        '</td>' +
+      '</tr>';
+    }
+    return '<tr>' +
+      '<td class="select-cell" data-label="تحديد"><input type="checkbox" class="row-select" data-id="'+m.id+'"'+(selectedIds[m.id]?' checked':'')+'></td>' +
+      '<td data-label="الرقم التسلسلي" class="num muted">'+serial+'</td>' +
+      '<td class="name-cell" data-label="الاسم"><div class="name-wrap">' +
+        (m.photoAssetId ? '<img class="avatar" data-photo="'+esc(m.photoAssetId)+'" alt="">' : '') +
+        '<span' + (duplicateMemberIds[m.id] ? ' class="dup-name"' : '') + '>'+esc(m.name||'—')+
+          (duplicateMemberIds[m.id] ? '<span class="dup-tag">مكرر</span>' : '') +
+          (m.lastEditedBy ? '<span class="last-edit">آخر تعديل: '+esc(m.lastEditedBy)+' · '+esc(fmtDateTime(m.lastEditedAt))+'</span>' : '') +
+        '</span></div>' +
+      '</td>' +
+      '<td data-label="اللقب">'+esc(m.surname||'—')+'</td>' +
+      '<td data-label="اسم الأم">'+esc(m.motherName||'—')+'</td>' +
+      '<td data-label="الجنس">'+(m.gender==='male'?'ذكر':m.gender==='female'?'أنثى':'—')+'</td>' +
+      '<td data-label="رقم الهاتف" class="num">'+esc(m.phone||'—')+'</td>' +
+      '<td data-label="منطقة السكن">'+esc(m.residenceArea||'—')+'</td>' +
+      '<td data-label="المهنة">'+esc(m.occupation||'—')+'</td>' +
+      '<td data-label="أفراد الأسرة" class="num">'+esc(m.familySize||m.familySize===0?m.familySize:'—')+'</td>' +
+      '<td data-label="الموقع">'+esc(m.votingCenter||'—')+'</td>' +
+      '<td data-label="تاريخ الميلاد" class="muted">'+esc(fmtDate(m.birthDate))+'</td>' +
+      '<td data-label="العمر" class="num muted">'+(function(){ var a = calcAge(m.birthDate); return a==null?'—':a; })()+'</td>' +
+      '<td data-label="تاريخ الانتماء" class="muted">'+esc(fmtDate(m.joinDate))+'</td>' +
+      '<td data-label="صورة الهوية">'+(m.idPhotoAssetId ? '<a class="id-link" href="#" data-photo-open="'+esc(m.idPhotoAssetId)+'">عرض</a>' : '—')+'</td>' +
+      '<td data-label="حالة المتابعة">'+(m.status ? '<span class="status-badge status-'+esc(m.status)+'">'+esc(STATUS_LABELS[m.status]||m.status)+'</span>' : '—')+'</td>' +
+      '<td data-label="ملاحظات" class="notes-cell muted" title="'+esc(m.notes||'')+'">'+esc(m.notes||'—')+'</td>' +
+      '<td class="actions">' +
+        '<button type="button" class="icon-btn" data-edit="'+m.id+'" aria-label="تعديل"><svg><use href="#i-edit"/></svg></button>' +
+        '<button type="button" class="icon-btn delete" data-delete="'+m.id+'" aria-label="حذف"><svg><use href="#i-trash"/></svg></button>' +
+      '</td>' +
+    '</tr>';
+  }
+
+  function render(){
+    updateFilterOptions();
+    updateStats();
+    var list = filteredMembers();
+    var serialById = {};
+    members.forEach(function(m, i){ serialById[m.id] = i + 1; });
+    els.rows.innerHTML = list.map(function(m){ return rowHTML(m, serialById[m.id]); }).join('');
+    hydratePhotos(els.rows);
+    var noneAtAll = members.length === 0;
+    els.emptyState.hidden = list.length !== 0;
+    els.emptyState.closest('.table-card').querySelector('.table-scroll').hidden = list.length === 0;
+    if(list.length === 0){
+      if(noneAtAll){
+        els.emptyTitle.textContent = 'لا يوجد أعضاء بعد';
+        els.emptyText.textContent = 'ابدأ بإضافة أول عضو، أو انتظر الموظفين يبدأون بالإدخال.';
+        els.emptyAddBtn.hidden = false;
+      } else {
+        els.emptyTitle.textContent = 'ما في نتائج مطابقة';
+        els.emptyText.textContent = 'جرب تغيّر كلمة البحث أو الفلاتر المحددة.';
+        els.emptyAddBtn.hidden = true;
+      }
+    }
+    bindRowActions();
+  }
+
+  function bindRowActions(){
+    els.rows.querySelectorAll('[data-edit]').forEach(function(btn){
+      btn.addEventListener('click', function(){ openModal(members.find(function(m){ return m.id === btn.dataset.edit; })); });
+    });
+    els.rows.querySelectorAll('[data-delete]').forEach(function(btn){
+      btn.addEventListener('click', function(){ pendingDeleteId = btn.dataset.delete; render(); });
+    });
+    els.rows.querySelectorAll('[data-cancel-delete]').forEach(function(btn){
+      btn.addEventListener('click', function(){ pendingDeleteId = null; render(); });
+    });
+    els.rows.querySelectorAll('[data-confirm-delete]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.dataset.confirmDelete;
+        var member = members.find(function(m){ return m.id === id; });
+        pendingDeleteId = null;
+        if(!dbAPI){ showToast('التخزين غير متاح، جرب مرة ثانية.', 'error'); render(); return; }
+        dbAPI.collection('members').doc(id).delete().then(function(){
+          return dbAPI.collection('log').add(logEntry('delete', member ? member.name : '', editorName));
+        }).then(function(){
+          showToast('تم حذف العضو.');
+        }).catch(function(){
+          showToast('تعذر حذف العضو، جرب مرة ثانية.', 'error');
+        });
+        render();
+      });
+    });
+    els.rows.querySelectorAll('.row-select').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        if(cb.checked) selectedIds[cb.dataset.id] = true;
+        else delete selectedIds[cb.dataset.id];
+        updateSelectAllState();
+      });
+    });
+    updateSelectAllState();
+  }
+
+  function updateSelectAllState(){
+    if(!els.selectAllCheckbox) return;
+    var visible = filteredMembers();
+    var selectedVisible = visible.filter(function(m){ return selectedIds[m.id]; }).length;
+    els.selectAllCheckbox.checked = visible.length > 0 && selectedVisible === visible.length;
+    els.selectAllCheckbox.indeterminate = selectedVisible > 0 && selectedVisible < visible.length;
+  }
+
+  function openModal(member){
+    editingId = member ? member.id : null;
+    els.modalTitle.textContent = member ? 'تعديل عضو' : 'إضافة عضو';
+    els.fName.value = member ? (member.name||'') : '';
+    els.fSurname.value = member ? (member.surname||'') : '';
+    els.fMother.value = member ? (member.motherName||'') : '';
+    els.fGender.value = member ? (member.gender||'') : '';
+    els.fPhone.value = member ? (member.phone||'') : '';
+    els.fFamily.value = member && (member.familySize||member.familySize===0) ? member.familySize : '';
+    els.fArea.value = member ? (member.residenceArea||'') : '';
+    els.fJob.value = member ? (member.occupation||'') : '';
+    els.fCenter.value = member ? (member.votingCenter||'') : '';
+    els.fDate.value = member ? (member.joinDate||'') : '';
+    els.fBirth.value = member ? (member.birthDate||'') : '';
+    els.fStatus.value = member ? (member.status||'') : '';
+    els.fNotes.value = member ? (member.notes||'') : '';
+    els.dupWarning.hidden = true;
+    checkAdminDuplicate();
+    pendingPhotoFile = null;
+    pendingIdPhotoFile = null;
+    removePhotoFlag = false;
+    removeIdPhotoFlag = false;
+    els.fPhoto.value = '';
+    els.fIdPhoto.value = '';
+    if(member && member.photoAssetId){
+      els.photoPreviewImg.removeAttribute('src');
+      loadPhoto(member.photoAssetId).then(function(src){ if(src) els.photoPreviewImg.src = src; });
+      els.photoPreview.hidden = false;
+    } else {
+      els.photoPreview.hidden = true;
+    }
+    if(member && member.idPhotoAssetId){
+      els.idPhotoPreviewImg.removeAttribute('src');
+      loadPhoto(member.idPhotoAssetId).then(function(src){ if(src) els.idPhotoPreviewImg.src = src; });
+      els.idPhotoPreview.hidden = false;
+    } else {
+      els.idPhotoPreview.hidden = true;
+    }
+    els.backdrop.hidden = false;
+    setTimeout(function(){ els.fName.focus(); }, 30);
+  }
+
+  function closeModal(){
+    els.backdrop.hidden = true;
+    editingId = null;
+    pendingPhotoFile = null;
+    pendingIdPhotoFile = null;
+    removePhotoFlag = false;
+    removeIdPhotoFlag = false;
+    els.form.reset();
+    els.photoPreview.hidden = true;
+    els.idPhotoPreview.hidden = true;
+  }
+
+  els.addBtn.addEventListener('click', function(){ openModal(null); });
+  els.emptyAddBtn.addEventListener('click', function(){ openModal(null); });
+  els.closeModalBtn.addEventListener('click', closeModal);
+  els.cancelBtn.addEventListener('click', closeModal);
+  els.backdrop.addEventListener('click', function(e){ if(e.target === els.backdrop) closeModal(); });
+
+  els.fPhoto.addEventListener('change', function(){
+    var file = els.fPhoto.files && els.fPhoto.files[0];
+    if(!file) return;
+    pendingPhotoFile = file;
+    removePhotoFlag = false;
+    var reader = new FileReader();
+    reader.onload = function(){ els.photoPreviewImg.src = reader.result; els.photoPreview.hidden = false; };
+    reader.readAsDataURL(file);
+  });
+  els.photoRemoveBtn.addEventListener('click', function(){
+    pendingPhotoFile = null;
+    removePhotoFlag = true;
+    els.fPhoto.value = '';
+    els.photoPreview.hidden = true;
+  });
+
+  els.fIdPhoto.addEventListener('change', function(){
+    var file = els.fIdPhoto.files && els.fIdPhoto.files[0];
+    if(!file) return;
+    pendingIdPhotoFile = file;
+    removeIdPhotoFlag = false;
+    var reader = new FileReader();
+    reader.onload = function(){ els.idPhotoPreviewImg.src = reader.result; els.idPhotoPreview.hidden = false; };
+    reader.readAsDataURL(file);
+  });
+  els.idPhotoRemoveBtn.addEventListener('click', function(){
+    pendingIdPhotoFile = null;
+    removeIdPhotoFlag = true;
+    els.fIdPhoto.value = '';
+    els.idPhotoPreview.hidden = true;
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(!els.backdrop.hidden) closeModal();
+    else if(!els.logBackdrop.hidden) els.logBackdrop.hidden = true;
+  });
+
+  els.search.addEventListener('input', render);
+  els.filter.addEventListener('change', render);
+  els.filterArea.addEventListener('change', render);
+  els.serialFrom.addEventListener('input', render);
+  els.serialTo.addEventListener('input', render);
+  els.filterStatus.addEventListener('change', render);
+
+  els.selectAllCheckbox.addEventListener('change', function(){
+    var visible = filteredMembers();
+    if(els.selectAllCheckbox.checked){
+      visible.forEach(function(m){ selectedIds[m.id] = true; });
+    } else {
+      visible.forEach(function(m){ delete selectedIds[m.id]; });
+    }
+    render();
+  });
+
+  function renderLog(){
+    if(!log.length){
+      els.logList.innerHTML = '<div class="log-empty">ما فيه تعديلات مسجلة بعد.</div>';
+      return;
+    }
+    var actionText = LANG === 'en' ? { add: 'added', edit: 'edited', delete: 'deleted', import: 'imported' } : { add: 'أضاف', edit: 'عدّل', delete: 'حذف', import: 'استورد' };
+    var icon = { add: 'i-plus', edit: 'i-edit', delete: 'i-trash', import: 'i-upload' };
+    var items = log.map(function(entry){
+      return '<div class="log-item action-'+esc(entry.action)+'">' +
+        '<div class="icon-wrap"><svg><use href="#'+(icon[entry.action]||'i-user')+'"/></svg></div>' +
+        '<div>' +
+          '<div class="log-text"><b>'+esc(entry.by||'مستخدم')+'</b> <span data-no-tr>'+esc(actionText[entry.action]||entry.action)+'</span> «<span data-no-tr>'+esc(entry.memberName||'—')+'</span>»</div>' +
+          '<div class="log-time">'+esc(fmtDateTime(entry.at))+'</div>' +
+        '</div>' +
+      '</div>';
+    });
+    els.logList.innerHTML = items.join('');
+  }
+
+  els.logBtn.addEventListener('click', function(){ renderLog(); els.logBackdrop.hidden = false; });
+  els.closeLogBtn.addEventListener('click', function(){ els.logBackdrop.hidden = true; });
+  els.logBackdrop.addEventListener('click', function(e){ if(e.target === els.logBackdrop) els.logBackdrop.hidden = true; });
+
+  function readFormPayload(){
+    return {
+      name: els.fName.value.trim(),
+      surname: els.fSurname.value.trim(),
+      motherName: els.fMother.value.trim(),
+      gender: els.fGender.value,
+      phone: els.fPhone.value.trim(),
+      familySize: els.fFamily.value === '' ? null : parseInt(els.fFamily.value, 10),
+      residenceArea: els.fArea.value.trim(),
+      occupation: els.fJob.value.trim(),
+      votingCenter: els.fCenter.value.trim(),
+      joinDate: els.fDate.value,
+      birthDate: els.fBirth.value,
+      status: els.fStatus.value,
+      notes: els.fNotes.value.trim()
+    };
+  }
+
+  function checkAdminDuplicate(){
+    var name = els.fName.value.trim().toLowerCase();
+    var phone = els.fPhone.value.trim();
+    if(!name && !phone){ els.dupWarning.hidden = true; els.fName.classList.remove('dup-name'); return; }
+    var match = members.find(function(m){
+      if(editingId && m.id === editingId) return false;
+      if(phone && m.phone && m.phone.trim() === phone) return true;
+      if(name && m.name && m.name.trim().toLowerCase() === name) return true;
+      return false;
+    });
+    if(match){
+      els.dupWarning.hidden = false;
+      els.dupWarning.textContent = '⚠️ محتمل عضو مكرر — موجود بالفعل: «' + (match.name || 'بدون اسم') + '»' + (match.phone ? (' — ' + match.phone) : '') + '. تقدر تكمل الحفظ إذا متأكد إنه شخص مختلف.';
+      els.fName.classList.add('dup-name');
+    } else {
+      els.dupWarning.hidden = true;
+      els.fName.classList.remove('dup-name');
+    }
+  }
+  els.fName.addEventListener('input', checkAdminDuplicate);
+  els.fPhone.addEventListener('input', checkAdminDuplicate);
+
+  els.form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = els.fName.value.trim();
+    if(!name){ els.fName.focus(); return; }
+    if(!dbAPI){ showToast('التخزين غير متاح بهذا العرض.', 'error'); return; }
+    var existing = editingId ? members.find(function(m){ return m.id === editingId; }) : null;
+    var payload = readFormPayload();
+    payload.photoAssetId = existing ? (existing.photoAssetId || null) : null;
+    payload.idPhotoAssetId = existing ? (existing.idPhotoAssetId || null) : null;
+    if(removePhotoFlag) payload.photoAssetId = null;
+    if(removeIdPhotoFlag) payload.idPhotoAssetId = null;
+    var willHaveIdPhoto = !!(pendingIdPhotoFile || payload.idPhotoAssetId);
+    if(!willHaveIdPhoto){
+      showToast('صورة الهوية إلزامية — ارفعها قبل الحفظ.', 'error');
+      els.fIdPhoto.focus();
+      return;
+    }
+    var wasEditing = !!editingId;
+    var targetId = editingId;
+    var savePhoto = pendingPhotoFile;
+    var saveIdPhoto = pendingIdPhotoFile;
+
+    function finalizeSubmit(){
+      payload.lastEditedBy = editorName;
+      payload.lastEditedAt = new Date().toISOString();
+      if(!wasEditing){
+        payload.createdBy = editorName;
+        payload.createdAt = payload.lastEditedAt;
+      }
+      var writeP = wasEditing
+        ? dbAPI.collection('members').doc(targetId).update(payload)
+        : dbAPI.collection('members').add(payload);
+      closeModal();
+      writeP.then(function(){
+        return dbAPI.collection('log').add(logEntry(wasEditing ? 'edit' : 'add', name, editorName));
+      }).then(function(){
+        showToast(wasEditing ? 'تم حفظ التعديل.' : 'تمت إضافة العضو.');
+      }).catch(function(){
+        showToast('صار خطأ أثناء الحفظ، جرب مرة ثانية.', 'error');
+      });
+    }
+
+    if(!savePhoto && !saveIdPhoto){ finalizeSubmit(); return; }
+    if(!assetsAPI){ showToast('تعذّر رفع الصور بهذا العرض، جرب مرة ثانية.', 'error'); return; }
+    els.saveBtn.disabled = true;
+    var uploads = [];
+    if(savePhoto) uploads.push(assetsAPI.upload(savePhoto).then(function(r){ payload.photoAssetId = r.id; }));
+    if(saveIdPhoto) uploads.push(assetsAPI.upload(saveIdPhoto).then(function(r){ payload.idPhotoAssetId = r.id; }));
+    Promise.all(uploads).then(function(){
+      els.saveBtn.disabled = false;
+      finalizeSubmit();
+    }).catch(function(){
+      els.saveBtn.disabled = false;
+      showToast('صار خطأ أثناء رفع الصورة، جرب مرة ثانية.', 'error');
+    });
+  });
+
+  // ---------- Export (Excel/CSV/print) — admin only ----------
+
+  var EXPORT_HEADERS_AR = ['الرقم التسلسلي','الاسم','اللقب','اسم الأم','الجنس','رقم الهاتف','منطقة السكن','المهنة','عدد أفراد الأسرة','الموقع','تاريخ الميلاد','العمر','تاريخ الانتماء','حالة المتابعة','ملاحظات'];
+  var EXPORT_HEADERS = EXPORT_HEADERS_AR.map(T);
+
+  function baseExportRow(m, serial){
+    return [
+      serial, m.name || '', m.surname || '', m.motherName || '',
+      m.gender === 'male' ? T('ذكر') : (m.gender === 'female' ? T('أنثى') : ''),
+      m.phone || '', m.residenceArea || '', m.occupation || '',
+      (m.familySize || m.familySize === 0) ? m.familySize : '',
+      m.votingCenter || '', m.birthDate || '',
+      (function(){ var a = calcAge(m.birthDate); return a == null ? '' : a; })(),
+      m.joinDate || '', T(STATUS_LABELS[m.status] || ''), m.notes || ''
+    ];
+  }
+
+  function exportMembers(){
+    var ids = Object.keys(selectedIds).filter(function(id){ return selectedIds[id]; });
+    if(!ids.length) return members.map(function(m, i){ return { member: m, serial: i + 1 }; });
+    var set = {};
+    ids.forEach(function(id){ set[id] = true; });
+    var out = [];
+    members.forEach(function(m, i){ if(set[m.id]) out.push({ member: m, serial: i + 1 }); });
+    return out;
+  }
+
+  function csvEscape(v){
+    var s = String(v == null ? '' : v);
+    if(/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildCsv(){
+    var headers = EXPORT_HEADERS.concat([T('الصورة الشخصية'), T('صورة الهوية')]);
+    var rows = exportMembers().map(function(entry){
+      var m = entry.member;
+      return baseExportRow(m, entry.serial).concat([
+        m.photoAssetId ? 'موجودة' : '',
+        m.idPhotoAssetId ? 'موجودة' : ''
+      ]);
+    });
+    var data = [headers].concat(rows);
+    return '\uFEFF' + data.map(function(row){ return row.map(csvEscape).join(','); }).join('\r\n');
+  }
+
+  els.exportCsvBtn.addEventListener('click', function(){
+    if(!downloadsAPI){ showToast('التصدير غير متاح بهذا العرض.', 'error'); return; }
+    downloadsAPI.save({ filename: T('اعضاء-ابشر.csv'), data: buildCsv() }).then(function(){
+      showToast('تم تصدير ' + exportMembers().length + ' عضو. للصور استخدم تصدير Excel.');
+    }).catch(function(err){
+      if(err && err.code === 'declined') return;
+      showToast('تعذر تصدير الملف، جرب مرة ثانية.', 'error');
+    });
+  });
+
+  els.exportFollowupBtn.addEventListener('click', function(){
+    if(!downloadsAPI){ showToast('التصدير غير متاح بهذا العرض.', 'error'); return; }
+    var rows = [];
+    members.forEach(function(m, i){ if(m.status === 'needs_followup') rows.push(baseExportRow(m, i + 1)); });
+    if(!rows.length){ showToast('ما فيه أعضاء بحالة "يحتاج متابعة" حالياً.'); return; }
+    var data = [EXPORT_HEADERS].concat(rows);
+    var csv = '\uFEFF' + data.map(function(row){ return row.map(csvEscape).join(','); }).join('\r\n');
+    downloadsAPI.save({ filename: T('يحتاج-متابعة.csv'), data: csv }).then(function(){
+      showToast('تم تصدير ' + rows.length + ' عضو يحتاج متابعة.');
+    }).catch(function(err){
+      if(err && err.code === 'declined') return;
+      showToast('تعذر تصدير الملف، جرب مرة ثانية.', 'error');
+    });
+  });
+
+  els.backupBtn.addEventListener('click', function(){
+    if(!downloadsAPI){ showToast('التصدير غير متاح بهذا العرض.', 'error'); return; }
+    var backup = {
+      exportedAt: new Date().toISOString(),
+      exportedBy: editorName,
+      memberCount: members.length,
+      members: members,
+      recentLog: log
+    };
+    var today = new Date().toISOString().slice(0, 10);
+    downloadsAPI.save({ filename: T('نسخة-احتياطية-') + today + '.json', data: JSON.stringify(backup, null, 2) }).then(function(){
+      showToast('تم تنزيل نسخة احتياطية كاملة (' + members.length + ' عضو).');
+    }).catch(function(err){
+      if(err && err.code === 'declined') return;
+      showToast('تعذر تنزيل النسخة الاحتياطية، جرب مرة ثانية.', 'error');
+    });
+  });
+
+  function fetchAssetBlob(id){
+    return loadPhoto(id).then(function(src){
+      if(!src) throw new Error('missing');
+      return dataUrlToBlob(src);
+    });
+  }
+
+  function extFromMime(mime){
+    if(mime === 'image/png') return 'png';
+    if(mime === 'image/jpeg') return 'jpg';
+    if(mime === 'image/gif') return 'gif';
+    if(mime === 'image/webp') return 'webp';
+    return null;
+  }
+
+  function buildExcelWithPhotos(){
+    var headers = EXPORT_HEADERS.concat([T('الصورة الشخصية'), T('صورة الهوية')]);
+    var photoCol = headers.length - 2;
+    var idCol = headers.length - 1;
+    var entries = exportMembers();
+    var rows = entries.map(function(entry){ return baseExportRow(entry.member, entry.serial).concat(['', '']); });
+    var data = [headers].concat(rows);
+
+    var ws = XLSX.utils.aoa_to_sheet(data);
+    ws['!cols'] = headers.map(function(_, ci){ return (ci === photoCol || ci === idCol) ? { wch: 12 } : { wch: 14 }; });
+    ws['!rows'] = [{ hpt: 18 }].concat(entries.map(function(){ return { hpt: 46 }; }));
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'الأعضاء');
+    var arrbuf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    var plainBlob = function(){ return new Blob([arrbuf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); };
+
+    var tasks = [];
+    entries.forEach(function(entry, i){
+      var m = entry.member;
+      if(m.photoAssetId) tasks.push({ row: i, col: photoCol, assetId: m.photoAssetId });
+      if(m.idPhotoAssetId) tasks.push({ row: i, col: idCol, assetId: m.idPhotoAssetId });
+    });
+    if(!tasks.length || !window.JSZip) return Promise.resolve(plainBlob());
+
+    return Promise.all(tasks.map(function(t){
+      return fetchAssetBlob(t.assetId).then(function(blob){
+        return blob.arrayBuffer().then(function(buf){ return { row: t.row, col: t.col, buf: buf, mime: blob.type }; });
+      }).catch(function(){ return null; });
+    })).then(function(results){
+      var images = results.filter(function(r){ return r && extFromMime(r.mime); });
+      if(!images.length) return plainBlob();
+
+      return JSZip.loadAsync(arrbuf).then(function(zip){
+        var relEntries = [];
+        var anchors = [];
+        var neededExt = {};
+        images.forEach(function(img, idx){
+          var ext = extFromMime(img.mime);
+          neededExt[ext] = true;
+          var name = 'image' + (idx + 1) + '.' + ext;
+          zip.file('xl/media/' + name, img.buf);
+          var rid = 'rId' + (idx + 1);
+          relEntries.push('<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="/xl/media/' + name + '" Id="' + rid + '"/>');
+          var emu = 60 * 9525;
+          anchors.push(
+            '<oneCellAnchor><from><col>' + img.col + '</col><colOff>0</colOff><row>' + (img.row + 1) + '</row><rowOff>0</rowOff></from>' +
+            '<ext cx="' + emu + '" cy="' + emu + '"/>' +
+            '<pic><nvPicPr><cNvPr id="' + (idx + 1) + '" name="Image ' + (idx + 1) + '" descr="Photo"/><cNvPicPr/></nvPicPr>' +
+            '<blipFill><a:blip xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" cstate="print" r:embed="' + rid + '"/><a:stretch xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:fillRect/></a:stretch></blipFill>' +
+            '<spPr><a:prstGeom xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" prst="rect"/></spPr></pic><clientData/></oneCellAnchor>'
+          );
+        });
+
+        zip.file('xl/drawings/drawing1.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<wsDr xmlns="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing">' + anchors.join('') + '</wsDr>');
+        zip.file('xl/drawings/_rels/drawing1.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + relEntries.join('') + '</Relationships>');
+        zip.file('xl/worksheets/_rels/sheet1.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="/xl/drawings/drawing1.xml" Id="rId1"/></Relationships>');
+
+        return zip.file('xl/worksheets/sheet1.xml').async('string').then(function(sheetXml){
+          zip.file('xl/worksheets/sheet1.xml', sheetXml.replace('</worksheet>', '<drawing r:id="rId1"/></worksheet>'));
+          return zip.file('[Content_Types].xml').async('string');
+        }).then(function(ctXml){
+          var mimeMap = { png: 'image/png', jpg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
+          var additions = '';
+          Object.keys(neededExt).forEach(function(ext){
+            if(ctXml.indexOf('Extension="' + ext + '"') === -1){
+              additions += '<Default Extension="' + ext + '" ContentType="' + mimeMap[ext] + '"/>';
+            }
+          });
+          additions += '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>';
+          zip.file('[Content_Types].xml', ctXml.replace('</Types>', additions + '</Types>'));
+          return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        });
+      });
+    });
+  }
+
+  els.exportExcelBtn.addEventListener('click', function(){
+    if(!downloadsAPI){ showToast('التصدير غير متاح بهذا العرض.', 'error'); return; }
+    if(!window.XLSX){ showToast('تعذر تحميل مكتبة Excel، جرب مرة ثانية.', 'error'); return; }
+    els.exportExcelBtn.disabled = true;
+    buildExcelWithPhotos().then(function(blob){
+      return downloadsAPI.save({ filename: T('اعضاء-ابشر.xlsx'), data: blob });
+    }).then(function(){
+      els.exportExcelBtn.disabled = false;
+      showToast('تم تصدير ' + exportMembers().length + ' عضو مع الصور.');
+    }).catch(function(err){
+      els.exportExcelBtn.disabled = false;
+      if(err && err.code === 'declined') return;
+      showToast('تعذر تصدير الملف، جرب مرة ثانية.', 'error');
+    });
+  });
+
+  els.printBtn.addEventListener('click', function(){
+    var hasSelection = Object.keys(selectedIds).some(function(id){ return selectedIds[id]; });
+    if(hasSelection){
+      els.rows.querySelectorAll('tr').forEach(function(tr){
+        var cb = tr.querySelector('.row-select');
+        if(!cb || !selectedIds[cb.dataset.id]) tr.classList.add('print-hide');
+      });
+    }
+    window.print();
+  });
+  window.addEventListener('afterprint', function(){ render(); });
+
+  // ---------- Charts (admin only) ----------
+
+  function barChartHTML(title, rows){
+    var max = Math.max.apply(null, rows.map(function(r){ return r.value; }).concat([1]));
+    return '<div class="chart-block"><h3>' + esc(title) + '</h3>' +
+      rows.map(function(r){
+        var pct = max ? Math.round((r.value / max) * 100) : 0;
+        return '<div class="bar-row">' +
+          '<div class="bar-label">' + esc(r.label) + '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="bar-value">' + r.value + '</div>' +
+        '</div>';
+      }).join('') +
+    '</div>';
+  }
+
+  function renderCharts(){
+    if(!members.length){
+      els.chartsGrid.innerHTML = '<div class="log-empty">ما فيه بيانات كافية لعرض إحصائيات.</div>';
+      return;
+    }
+    // Age buckets
+    var buckets = [
+      { label: '0-17', min: 0, max: 17 },
+      { label: '18-25', min: 18, max: 25 },
+      { label: '26-35', min: 26, max: 35 },
+      { label: '36-50', min: 36, max: 50 },
+      { label: '51-65', min: 51, max: 65 },
+      { label: '66+', min: 66, max: 999 }
+    ];
+    var ageRows = buckets.map(function(b){
+      var count = members.filter(function(m){ var a = calcAge(m.birthDate); return a != null && a >= b.min && a <= b.max; }).length;
+      return { label: b.label, value: count };
+    });
+
+    // Gender
+    var maleCount = members.filter(function(m){ return m.gender === 'male'; }).length;
+    var femaleCount = members.filter(function(m){ return m.gender === 'female'; }).length;
+    var genderRows = [
+      { label: 'ذكور', value: maleCount },
+      { label: 'إناث', value: femaleCount }
+    ];
+
+    // Top residence areas
+    var areaCounts = {};
+    members.forEach(function(m){ if(m.residenceArea) areaCounts[m.residenceArea] = (areaCounts[m.residenceArea]||0) + 1; });
+    var areaRows = Object.keys(areaCounts).map(function(a){ return { label: a, value: areaCounts[a] }; })
+      .sort(function(a,b){ return b.value - a.value; }).slice(0, 8);
+
+    // Status breakdown
+    var statusRows = Object.keys(STATUS_LABELS).map(function(s){
+      return { label: STATUS_LABELS[s], value: members.filter(function(m){ return m.status === s; }).length };
+    });
+    statusRows.push({ label: 'بدون تصنيف', value: members.filter(function(m){ return !m.status; }).length });
+
+    // Who added how many
+    var byEditor = {};
+    members.forEach(function(m){
+      var who = m.createdBy || m.lastEditedBy || 'غير معروف';
+      byEditor[who] = (byEditor[who] || 0) + 1;
+    });
+    var editorRows = Object.keys(byEditor).map(function(k){ return { label: k, value: byEditor[k] }; })
+      .sort(function(a,b){ return b.value - a.value; }).slice(0, 10);
+
+    els.chartsGrid.innerHTML =
+      barChartHTML('توزيع الأعمار', ageRows) +
+      barChartHTML('الجنس', genderRows) +
+      barChartHTML('أعلى مناطق السكن كثافة', areaRows.length ? areaRows : [{ label: '—', value: 0 }]) +
+      barChartHTML('حالة المتابعة', statusRows) +
+      barChartHTML('عدد الإضافات حسب الموظف', editorRows.length ? editorRows : [{ label: '—', value: 0 }]);
+  }
+
+  els.chartsBtn.addEventListener('click', function(){ renderCharts(); els.chartsBackdrop.hidden = false; });
+  els.closeChartsBtn.addEventListener('click', function(){ els.chartsBackdrop.hidden = true; });
+  els.chartsBackdrop.addEventListener('click', function(e){ if(e.target === els.chartsBackdrop) els.chartsBackdrop.hidden = true; });
+
+  var pendingDupDeleteId = null;
+
+  function renderDuplicates(){
+    var groups = findDuplicateGroups();
+    if(!groups.length){
+      els.duplicatesList.innerHTML = '<div class="log-empty">ما فيه حالات تكرار محتملة حالياً 👍</div>';
+      return;
+    }
+    els.duplicatesList.innerHTML = groups.map(function(idxs, gi){
+      var rows = idxs.map(function(i){
+        var m = members[i];
+        var actionCell = pendingDupDeleteId === m.id
+          ? '<div class="confirm-inline"><button type="button" class="btn secondary" data-dup-cancel="'+m.id+'">إلغاء</button><button type="button" class="btn danger" data-dup-confirm="'+m.id+'">تأكيد</button></div>'
+          : '<button type="button" class="icon-btn delete" data-dup-delete="' + m.id + '" aria-label="حذف"><svg><use href="#i-trash"/></svg></button>';
+        return '<tr>' +
+          '<td class="num">' + (i + 1) + '</td>' +
+          '<td>' + esc(m.name || '—') + '</td>' +
+          '<td>' + esc(m.phone || '—') + '</td>' +
+          '<td>' + esc(m.residenceArea || '—') + '</td>' +
+          '<td>' + actionCell + '</td>' +
+        '</tr>';
+      }).join('');
+      return '<div class="dup-group">' +
+        '<div class="dup-group-title">مجموعة ' + (gi + 1) + ' — ' + idxs.length + ' سجلات متشابهة</div>' +
+        '<table><thead><tr><th>الرقم التسلسلي</th><th>الاسم</th><th>رقم الهاتف</th><th>منطقة السكن</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '</div>';
+    }).join('');
+    els.duplicatesList.querySelectorAll('[data-dup-delete]').forEach(function(btn){
+      btn.addEventListener('click', function(){ pendingDupDeleteId = btn.dataset.dupDelete; renderDuplicates(); });
+    });
+    els.duplicatesList.querySelectorAll('[data-dup-cancel]').forEach(function(btn){
+      btn.addEventListener('click', function(){ pendingDupDeleteId = null; renderDuplicates(); });
+    });
+    els.duplicatesList.querySelectorAll('[data-dup-confirm]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.dataset.dupConfirm;
+        var member = members.find(function(m){ return m.id === id; });
+        pendingDupDeleteId = null;
+        if(!dbAPI || !member){ renderDuplicates(); return; }
+        dbAPI.collection('members').doc(id).delete().then(function(){
+          return dbAPI.collection('log').add(logEntry('delete', member.name, editorName));
+        }).then(function(){
+          showToast('تم حذف العضو.');
+          renderDuplicates();
+        }).catch(function(){
+          showToast('تعذر حذف العضو، جرب مرة ثانية.', 'error');
+          renderDuplicates();
+        });
+      });
+    });
+  }
+
+  els.statDuplicatesBtn.addEventListener('click', function(){ renderDuplicates(); els.duplicatesBackdrop.hidden = false; });
+  els.closeDuplicatesBtn.addEventListener('click', function(){ els.duplicatesBackdrop.hidden = true; });
+  els.duplicatesBackdrop.addEventListener('click', function(e){ if(e.target === els.duplicatesBackdrop) els.duplicatesBackdrop.hidden = true; });
+
+  // ---------- Bulk import from Excel/CSV (admin only) ----------
+
+  var IMPORT_HEADER_MAP = {
+    'الرقم التسلسلي': null,
+    'الاسم': 'name',
+    'اللقب': 'surname',
+    'اسم الأم': 'motherName',
+    'الجنس': 'gender',
+    'رقم الهاتف': 'phone',
+    'منطقة السكن': 'residenceArea',
+    'المهنة': 'occupation',
+    'عدد أفراد الأسرة': 'familySize',
+    'الموقع': 'votingCenter',
+    'تاريخ الميلاد': 'birthDate',
+    'العمر': null,
+    'تاريخ الانتماء': 'joinDate',
+    'حالة المتابعة': 'status',
+    'ملاحظات': 'notes',
+    'Name': 'name', 'Surname': 'surname', "Mother's name": 'motherName', 'Gender': 'gender', 'Phone': 'phone',
+    'Residence area': 'residenceArea', 'Occupation': 'occupation', 'Family size': 'familySize', 'Location': 'votingCenter',
+    'Date of birth': 'birthDate', 'Age': null, 'Join date': 'joinDate', 'Follow-up status': 'status', 'Notes': 'notes'
+  };
+  var STATUS_REVERSE = { 'لم يتم التواصل':'not_contacted','تم التواصل':'contacted','مؤكد':'confirmed','يحتاج متابعة':'needs_followup','Not contacted':'not_contacted','Contacted':'contacted','Confirmed':'confirmed','Needs follow-up':'needs_followup' };
+  var pendingImportRows = [];
+
+  function parseImportFile(file){
+    return file.arrayBuffer().then(function(buf){
+      var wb = XLSX.read(buf, { type: 'array' });
+      var sheet = wb.Sheets[wb.SheetNames[0]];
+      var rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+      return rows.map(function(row){
+        var out = {};
+        Object.keys(row).forEach(function(header){
+          var key = IMPORT_HEADER_MAP[header.trim()];
+          if(!key) return;
+          var val = String(row[header]).trim();
+          if(key === 'gender'){ val = (val === 'ذكر' || val.toLowerCase() === 'male') ? 'male' : (val === 'أنثى' || val.toLowerCase() === 'female') ? 'female' : ''; }
+          if(key === 'status'){ val = STATUS_REVERSE[val] || ''; }
+          if(key === 'familySize'){ val = val === '' ? null : parseInt(val, 10); }
+          out[key] = val;
+        });
+        return out;
+      }).filter(function(r){ return r.name; });
+    });
+  }
+
+  els.importBtn.addEventListener('click', function(){
+    els.importFileInput.value = '';
+    els.importFileInput.click();
+  });
+
+  els.importFileInput.addEventListener('change', function(){
+    var file = els.importFileInput.files && els.importFileInput.files[0];
+    if(!file) return;
+    if(!window.XLSX){ showToast('تعذر تحميل مكتبة الاستيراد، جرب مرة ثانية.', 'error'); return; }
+    parseImportFile(file).then(function(rows){
+      pendingImportRows = rows;
+      var existingPhones = {};
+      members.forEach(function(m){ if(m.phone) existingPhones[m.phone.trim()] = true; });
+      var dupCount = rows.filter(function(r){ return r.phone && existingPhones[r.phone]; }).length;
+      els.importSummary.innerHTML = rows.length
+        ? ('تم العثور على <b>' + rows.length + '</b> صف صالح.' + (dupCount ? ' <span style="color:#f5c869">(' + dupCount + ' منهم رقم هاتفهم موجود مسبقاً بالسجل)</span>' : ''))
+        : 'ما لقيت صفوف صالحة بالملف — تأكد إن عمود "الاسم" موجود ومعبّى.';
+      if(rows.length){
+        var previewRows = rows.slice(0, 20);
+        els.importPreview.innerHTML = '<table><thead><tr><th>الاسم</th><th>رقم الهاتف</th><th>المنطقة</th></tr></thead><tbody>' +
+          previewRows.map(function(r){ return '<tr><td>'+esc(r.name||'')+'</td><td>'+esc(r.phone||'')+'</td><td>'+esc(r.residenceArea||'')+'</td></tr>'; }).join('') +
+          (rows.length > 20 ? '<tr><td colspan="3" class="muted">...و' + (rows.length - 20) + ' صف إضافي</td></tr>' : '') +
+          '</tbody></table>';
+        els.importPreview.hidden = false;
+        els.importConfirmBtn.hidden = false;
+      } else {
+        els.importPreview.hidden = true;
+        els.importConfirmBtn.hidden = true;
+      }
+      els.importBackdrop.hidden = false;
+    }).catch(function(){
+      showToast('تعذر قراءة الملف — تأكد إنه Excel أو CSV صالح.', 'error');
+    });
+  });
+
+  function closeImportModal(){
+    els.importBackdrop.hidden = true;
+    pendingImportRows = [];
+    els.importPreview.hidden = true;
+    els.importConfirmBtn.hidden = true;
+  }
+  els.importCancelBtn.addEventListener('click', closeImportModal);
+  els.closeImportBtn.addEventListener('click', closeImportModal);
+  els.importBackdrop.addEventListener('click', function(e){ if(e.target === els.importBackdrop) closeImportModal(); });
+
+  els.importConfirmBtn.addEventListener('click', function(){
+    if(!dbAPI || !pendingImportRows.length) return;
+    els.importConfirmBtn.disabled = true;
+    var rows = pendingImportRows;
+    var chain = Promise.resolve();
+    rows.forEach(function(r){
+      var payload = Object.assign({
+        name: '', surname: '', motherName: '', gender: '', phone: '', familySize: null,
+        residenceArea: '', occupation: '', votingCenter: '', joinDate: '', birthDate: '',
+        status: '', notes: '', photoAssetId: null, idPhotoAssetId: null
+      }, r);
+      payload.lastEditedBy = editorName;
+      payload.lastEditedAt = new Date().toISOString();
+      payload.createdBy = editorName;
+      payload.createdAt = payload.lastEditedAt;
+      chain = chain.then(function(){ return dbAPI.collection('members').add(payload); });
+    });
+    chain.then(function(){
+      return dbAPI.collection('log').add(logEntry('import', rows.length + ' عضو', editorName));
+    }).then(function(){
+      els.importConfirmBtn.disabled = false;
+      showToast('تم استيراد ' + rows.length + ' عضو.');
+      closeImportModal();
+    }).catch(function(){
+      els.importConfirmBtn.disabled = false;
+      showToast('صار خطأ أثناء الاستيراد — بعض الصفوف قد تكون انحفظت.', 'error');
+    });
+  });
+
+  // ---------- Employee data-entry-only view ----------
+
+  empEls.photo.addEventListener('change', function(){
+    var file = empEls.photo.files && empEls.photo.files[0];
+    if(!file) return;
+    empPendingPhoto = file;
+    var reader = new FileReader();
+    reader.onload = function(){ empEls.photoPreviewImg.src = reader.result; empEls.photoPreview.hidden = false; };
+    reader.readAsDataURL(file);
+  });
+  empEls.photoRemoveBtn.addEventListener('click', function(){
+    empPendingPhoto = null;
+    empEls.photo.value = '';
+    empEls.photoPreview.hidden = true;
+  });
+  empEls.idPhoto.addEventListener('change', function(){
+    var file = empEls.idPhoto.files && empEls.idPhoto.files[0];
+    if(!file) return;
+    empPendingIdPhoto = file;
+    var reader = new FileReader();
+    reader.onload = function(){ empEls.idPhotoPreviewImg.src = reader.result; empEls.idPhotoPreview.hidden = false; };
+    reader.readAsDataURL(file);
+  });
+  empEls.idPhotoRemoveBtn.addEventListener('click', function(){
+    empPendingIdPhoto = null;
+    empEls.idPhoto.value = '';
+    empEls.idPhotoPreview.hidden = true;
+  });
+
+  function checkEmpDuplicate(){
+    var name = empEls.name.value.trim().toLowerCase();
+    var phone = empEls.phone.value.trim();
+    if(!name && !phone){ empEls.dupWarning.hidden = true; return; }
+    var match = mySessionSubmissions.find(function(s){
+      if(phone && s.phone && s.phone === phone) return true;
+      if(name && s.name && s.name === name) return true;
+      return false;
+    });
+    if(match){
+      empEls.dupWarning.hidden = false;
+      empEls.dupWarning.textContent = '⚠️ أنت أدخلت شخص بنفس الاسم أو رقم الهاتف قبل شوي («' + match.displayName + '»). تأكد إنه مو نفس الشخص قبل ما تحفظ.';
+    } else {
+      empEls.dupWarning.hidden = true;
+    }
+  }
+  empEls.name.addEventListener('input', checkEmpDuplicate);
+  empEls.phone.addEventListener('input', checkEmpDuplicate);
+
+  empEls.form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = empEls.name.value.trim();
+    if(!name){ empEls.name.focus(); return; }
+    if(!empPendingIdPhoto){
+      showEmpToast('صورة الهوية إلزامية — ارفعها قبل الحفظ.', 'error');
+      empEls.idPhoto.focus();
+      return;
+    }
+    if(!dbAPI){ showEmpToast('التخزين غير متاح بهذا العرض.', 'error'); return; }
+    var payload = {
+      name: name,
+      surname: empEls.surname.value.trim(),
+      motherName: empEls.mother.value.trim(),
+      gender: empEls.gender.value,
+      phone: empEls.phone.value.trim(),
+      familySize: empEls.family.value === '' ? null : parseInt(empEls.family.value, 10),
+      residenceArea: empEls.area.value.trim(),
+      occupation: empEls.job.value.trim(),
+      votingCenter: empEls.center.value.trim(),
+      joinDate: empEls.date.value,
+      birthDate: empEls.birth.value,
+      notes: empEls.notes.value.trim(),
+      photoAssetId: null,
+      idPhotoAssetId: null
+    };
+
+    function finalizeEmpSubmit(){
+      payload.lastEditedBy = editorName;
+      payload.lastEditedAt = new Date().toISOString();
+      payload.createdBy = editorName;
+      payload.createdAt = payload.lastEditedAt;
+      dbAPI.collection('members').add(payload).then(function(){
+        return dbAPI.collection('log').add(logEntry('add', name, editorName));
+      }).then(function(){
+        mySessionSubmissions.push({ name: name.toLowerCase(), phone: payload.phone, displayName: name });
+        showEmpToast('تم حفظ بيانات العضو ✅');
+        empEls.form.reset();
+        empPendingPhoto = null;
+        empPendingIdPhoto = null;
+        empEls.photoPreview.hidden = true;
+        empEls.idPhotoPreview.hidden = true;
+        empEls.dupWarning.hidden = true;
+        empEls.name.focus();
+      }).catch(function(err){
+        if(err && err.code === 'permission-denied'){
+          showEmpToast('انسحبت صلاحيتك — تواصل مع صاحب السجل.', 'error');
+        } else {
+          showEmpToast('صار خطأ أثناء الحفظ، جرب مرة ثانية.', 'error');
+        }
+      });
+    }
+
+    if(!empPendingPhoto && !empPendingIdPhoto){ finalizeEmpSubmit(); return; }
+    if(!assetsAPI){ showEmpToast('تعذّر رفع الصور بهذا العرض، جرب مرة ثانية.', 'error'); return; }
+    empEls.saveBtn.disabled = true;
+    var uploads = [];
+    if(empPendingPhoto) uploads.push(assetsAPI.upload(empPendingPhoto).then(function(r){ payload.photoAssetId = r.id; }));
+    if(empPendingIdPhoto) uploads.push(assetsAPI.upload(empPendingIdPhoto).then(function(r){ payload.idPhotoAssetId = r.id; }));
+    Promise.all(uploads).then(function(){
+      empEls.saveBtn.disabled = false;
+      finalizeEmpSubmit();
+    }).catch(function(){
+      empEls.saveBtn.disabled = false;
+      showEmpToast('صار خطأ أثناء رفع الصورة، جرب مرة ثانية.', 'error');
+    });
+  });
+
+  // ---------- Boot: determine role, subscribe, migrate legacy data ----------
+
+  function migrateLegacyIfNeeded(){
+    if(!legacySeed.members.length) return Promise.resolve();
+    return dbAPI.collection('members').limit(1).get().then(function(snap){
+      if(!snap.empty) return; // already has data — never re-import
+      var writes = legacySeed.members.map(function(m){
+        var copy = Object.assign({}, m);
+        delete copy.id;
+        return dbAPI.collection('members').add(copy);
+      });
+      return Promise.all(writes).then(function(){
+        var logWrites = legacySeed.log.map(function(entry){ return dbAPI.collection('log').add(entry); });
+        return Promise.all(logWrites);
+      });
+    }).catch(function(){ /* best-effort */ });
+  }
+
+  function startAdmin(){
+    showView('admin');
+    migrateLegacyIfNeeded().then(function(){
+      membersUnsub = dbAPI.collection('members').onSnapshot(function(snap){
+        members = snap.docs.map(function(d){ return Object.assign({ id: d.id }, d.data()); });
+        members.sort(function(a, b){ return String(a.createdAt || a.lastEditedAt || '').localeCompare(String(b.createdAt || b.lastEditedAt || '')); });
+        render();
+      }, function(){ showToast('انقطع الاتصال بقاعدة البيانات، جرب تحديث الصفحة.', 'error'); });
+      logUnsub = dbAPI.collection('log').orderBy('at', 'desc').limit(50).onSnapshot(function(snap){
+        log = snap.docs.map(function(d){ return d.data(); });
+      }, function(){});
+      usersUnsub = dbAPI.collection('users').onSnapshot(function(snap){
+        allUsers = snap.docs.map(function(d){ return Object.assign({ uid: d.id }, d.data()); });
+        var pending = allUsers.filter(function(u){ return u.role === 'pending' && u.uid !== ownerUid && u.uid !== myUid; }).length;
+        var dot = document.getElementById('pending-dot');
+        dot.hidden = !pending; dot.textContent = pending;
+        if(!document.getElementById('users-backdrop').hidden) renderUsers();
+      }, function(){});
+    });
+  }
+
+  function startEmployee(){
+    showView('employee');
+  }
+
+  // ---------- Users management ----------
+  var allUsers = [];
+  var usersUnsub = null;
+  var ownerUid = null;
+  var ROLE_LABELS = { pending: 'بانتظار الموافقة', employee: 'موظف (إدخال فقط)', admin: 'مدير', disabled: 'موقوف' };
+
+  function renderUsers(){
+    var list = document.getElementById('users-list');
+    var order = { pending: 0, admin: 1, employee: 2, disabled: 3 };
+    var sorted = allUsers.slice().sort(function(a, b){ return (order[a.role] || 9) - (order[b.role] || 9); });
+    if(!sorted.length){ list.innerHTML = '<div class="log-empty">ما فيه مستخدمين بعد.</div>'; return; }
+    list.innerHTML = sorted.map(function(u){
+      var isOwner = u.uid === ownerUid;
+      var control = isOwner || u.uid === myUid
+        ? '<span class="status-badge status-confirmed">' + (isOwner ? 'صاحب السجل' : 'أنت') + '</span>'
+        : '<select data-role-uid="' + esc(u.uid) + '">' + ['pending', 'employee', 'admin', 'disabled'].map(function(r){
+            return '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + ROLE_LABELS[r] + '</option>';
+          }).join('') + '</select>';
+      return '<div class="user-row"><div class="u-info"><b>' + esc(u.name || '—') + '</b><span class="u-mail">' + esc(u.email || '') + '</span></div>' + control + '</div>';
+    }).join('');
+  }
+
+  document.getElementById('users-btn').addEventListener('click', function(){
+    renderUsers();
+    document.getElementById('users-backdrop').hidden = false;
+  });
+  document.getElementById('close-users-btn').addEventListener('click', function(){
+    document.getElementById('users-backdrop').hidden = true;
+  });
+  document.getElementById('users-backdrop').addEventListener('click', function(e){
+    if(e.target === this) this.hidden = true;
+  });
+  document.getElementById('users-list').addEventListener('change', function(e){
+    var sel = e.target.closest('select[data-role-uid]');
+    if(!sel) return;
+    dbAPI.collection('users').doc(sel.getAttribute('data-role-uid')).update({ role: sel.value, roleBy: editorName, roleAt: new Date().toISOString() })
+      .then(function(){ showToast('تم تحديث الصلاحية.'); })
+      .catch(function(){ showToast('تعذر تحديث الصلاحية.', 'error'); });
+  });
+
+  els.rows.addEventListener('click', function(e){
+    var a = e.target.closest('[data-photo-open]');
+    if(!a) return;
+    e.preventDefault();
+    openPhoto(a.getAttribute('data-photo-open'));
+  });
+
+  // ---------- Auth ----------
+  var authMode = 'login';
+  var pendingSignupName = '';
+  var authEls = {
+    form: document.getElementById('auth-form'),
+    nameWrap: document.getElementById('a-name-wrap'),
+    name: document.getElementById('a-name'),
+    email: document.getElementById('a-email'),
+    pass: document.getElementById('a-pass'),
+    submit: document.getElementById('auth-submit'),
+    toggle: document.getElementById('auth-toggle'),
+    reset: document.getElementById('auth-reset'),
+    msg: document.getElementById('auth-msg'),
+    sub: document.getElementById('auth-sub')
+  };
+  function authMsg(text, ok){
+    authEls.msg.textContent = text || '';
+    authEls.msg.className = 'auth-msg' + (ok ? ' ok' : '');
+    authEls.msg.hidden = !text;
+  }
+  function setAuthMode(mode){
+    authMode = mode;
+    var signup = mode === 'signup';
+    authEls.nameWrap.hidden = !signup;
+    authEls.name.required = signup;
+    authEls.submit.textContent = signup ? 'إنشاء الحساب' : 'تسجيل الدخول';
+    authEls.toggle.textContent = signup ? 'عندك حساب؟ سجّل الدخول' : 'ما عندك حساب؟ أنشئ حساباً جديداً';
+    authEls.sub.textContent = signup ? 'بعد إنشاء الحساب ينتظر موافقة مدير السجل.' : 'سجّل دخولك لإدارة سجل الأعضاء.';
+    authEls.reset.hidden = signup;
+    authEls.pass.autocomplete = signup ? 'new-password' : 'current-password';
+    authMsg('');
+  }
+  function authErrorText(err){
+    var c = err && err.code || '';
+    if(c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials') return 'البريد أو كلمة المرور غير صحيحة.';
+    if(c === 'auth/email-already-in-use') return 'هذا البريد مسجّل مسبقاً، سجّل الدخول بدلاً من ذلك.';
+    if(c === 'auth/weak-password') return 'كلمة المرور قصيرة، استخدم 6 أحرف على الأقل.';
+    if(c === 'auth/invalid-email') return 'صيغة البريد الإلكتروني غير صحيحة.';
+    if(c === 'auth/too-many-requests') return 'محاولات كثيرة، انتظر قليلاً ثم جرّب.';
+    if(c === 'auth/network-request-failed') return 'لا يوجد اتصال بالإنترنت.';
+    return 'صار خطأ، جرّب مرة ثانية.';
+  }
+  authEls.toggle.addEventListener('click', function(){ setAuthMode(authMode === 'login' ? 'signup' : 'login'); });
+  authEls.reset.addEventListener('click', function(){
+    var email = authEls.email.value.trim();
+    if(!email){ authMsg('اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور».'); authEls.email.focus(); return; }
+    firebase.auth().sendPasswordResetEmail(email).then(function(){
+      authMsg('أرسلنا رابط تغيير كلمة المرور إلى بريدك. افحص البريد غير المرغوب (Spam) أيضاً.', true);
+    }).catch(function(err){ authMsg(authErrorText(err)); });
+  });
+  authEls.form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = authEls.email.value.trim(), pass = authEls.pass.value;
+    authEls.submit.disabled = true;
+    authMsg('');
+    var p;
+    if(authMode === 'signup'){
+      var name = authEls.name.value.trim();
+      pendingSignupName = name;
+      p = firebase.auth().createUserWithEmailAndPassword(email, pass).then(function(cred){
+        return cred.user.updateProfile({ displayName: name }).then(function(){ return ensureProfile(cred.user, name); });
+      });
+    } else {
+      p = firebase.auth().signInWithEmailAndPassword(email, pass);
+    }
+    p.catch(function(err){ authMsg(authErrorText(err)); }).then(function(){ authEls.submit.disabled = false; });
+  });
+  document.querySelectorAll('[data-logout]').forEach(function(b){
+    b.addEventListener('click', function(){ firebase.auth().signOut().then(function(){ location.reload(); }); });
+  });
+  document.getElementById('locked-refresh').addEventListener('click', function(){ location.reload(); });
+
+  var profilePromise = null;
+  function ensureProfile(user, name){
+    if(profilePromise) return profilePromise;
+    var ref = dbAPI.collection('users').doc(user.uid);
+    profilePromise = ref.get().then(function(d){
+      if(d.exists) return d.data();
+      var data = { name: name || pendingSignupName || user.displayName || user.email, email: user.email, role: 'pending', createdAt: new Date().toISOString() };
+      return ref.set(data).then(function(){ return data; });
+    });
+    return profilePromise;
+  }
+
+  function claimOwnerIfFree(user){
+    var ref = dbAPI.collection('config').doc('owner');
+    return ref.get().then(function(d){
+      if(d.exists) return d.data().uid;
+      return ref.set({ uid: user.uid, email: user.email, at: new Date().toISOString() }).then(function(){ return user.uid; })
+        .catch(function(){ return ref.get().then(function(d2){ return d2.exists ? d2.data().uid : null; }); });
+    });
+  }
+
+  function showView(name){
+    loadingView.hidden = true;
+    document.getElementById('auth-view').hidden = name !== 'auth';
+    lockedView.hidden = name !== 'locked';
+    employeeView.hidden = name !== 'employee';
+    adminView.hidden = name !== 'admin';
+  }
+
+  function boot(){
+    if(!window.firebase){
+      loadingView.firstElementChild.textContent = 'تعذر تحميل التطبيق. تأكد من اتصال الإنترنت ثم أعد فتحه.';
+      return;
+    }
+    firebase.initializeApp(firebaseConfig);
+    dbAPI = firebase.firestore();
+    assetsAPI = makeAssetsAPI();
+    downloadsAPI = makeDownloadsAPI();
+    var started = false;
+    firebase.auth().onAuthStateChanged(function(user){
+      if(!user){ if(started) location.reload(); showView('auth'); return; }
+      if(started) return;
+      started = true;
+      loadingView.hidden = false;
+      document.getElementById('auth-view').hidden = true;
+      myUid = user.uid;
+      ensureProfile(user).then(function(profile){
+        editorName = profile.name || user.displayName || user.email;
+        document.querySelectorAll('.me-name').forEach(function(el){ el.textContent = editorName; });
+        return claimOwnerIfFree(user).then(function(owner){
+          ownerUid = owner;
+          if(owner === user.uid || profile.role === 'admin'){ isOwnerFlag = true; startAdmin(); }
+          else if(profile.role === 'employee'){ startEmployee(); }
+          else {
+            if(profile.role === 'disabled'){
+              document.getElementById('locked-title').textContent = 'تم إيقاف حسابك';
+              document.getElementById('locked-text').textContent = 'تواصل مع مدير السجل لإعادة تفعيله.';
+            }
+            showView('locked');
+          }
+        });
+      }).catch(function(){
+        document.getElementById('locked-title').textContent = 'تعذر الاتصال';
+        document.getElementById('locked-text').textContent = 'تأكد من اتصال الإنترنت ثم اضغط «تحقق مرة ثانية».';
+        showView('locked');
+      });
+    });
+  }
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+
+  boot();
+})();
+</script></body></html>
