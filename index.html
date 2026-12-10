@@ -975,6 +975,7 @@
     if(/\.csv$/i.test(name)) return 'text/csv;charset=utf-8';
     if(/\.json$/i.test(name)) return 'application/json';
     if(/\.pdf$/i.test(name)) return 'application/pdf';
+    if(/\.zip$/i.test(name)) return 'application/zip';
     return 'text/plain;charset=utf-8';
   }
   function plainDownload(blob, filename){
@@ -1608,6 +1609,7 @@
 
   els.backupBtn.addEventListener('click', function(){
     if(!downloadsAPI){ showToast('التصدير غير متاح بهذا العرض.', 'error'); return; }
+    if(!window.JSZip){ showToast('تعذر تحميل مكتبة الضغط، جرب مرة ثانية.', 'error'); return; }
     var backup = {
       exportedAt: new Date().toISOString(),
       exportedBy: editorName,
@@ -1616,10 +1618,31 @@
       recentLog: log
     };
     var today = new Date().toISOString().slice(0, 10);
-    downloadsAPI.save({ filename: T('نسخة-احتياطية-') + today + '.json', data: JSON.stringify(backup, null, 2) }).then(function(){
-      showToast('تم تنزيل نسخة احتياطية كاملة (' + members.length + ' عضو).');
-    }).catch(function(err){
-      if(err && err.code === 'declined') return;
+    var ids = [];
+    members.forEach(function(m){ if(m.photoAssetId) ids.push(m.photoAssetId); if(m.idPhotoAssetId) ids.push(m.idPhotoAssetId); });
+    els.backupBtn.disabled = true;
+    showToast('جاري تجهيز النسخة الاحتياطية مع الصور…');
+    var zip = new JSZip();
+    zip.file('members.json', JSON.stringify(backup, null, 2));
+    var folder = zip.folder('photos');
+    var missing = 0;
+    var chain = Promise.resolve();
+    ids.forEach(function(id, i){
+      chain = chain.then(function(){
+        return fetchAssetBlob(id).then(function(blob){
+          folder.file(id + '.jpg', blob);
+        }).catch(function(){ missing++; });
+      });
+    });
+    chain.then(function(){
+      return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 3 } });
+    }).then(function(blob){
+      return downloadsAPI.save({ filename: T('نسخة-احتياطية-') + today + '.zip', data: blob });
+    }).then(function(){
+      els.backupBtn.disabled = false;
+      showToast('تم تجهيز نسخة احتياطية كاملة (' + members.length + ' عضو' + (missing ? '، ' + missing + ' صورة ناقصة' : '') + ').');
+    }).catch(function(){
+      els.backupBtn.disabled = false;
       showToast('تعذر تنزيل النسخة الاحتياطية، جرب مرة ثانية.', 'error');
     });
   });
@@ -1772,6 +1795,7 @@
       var chain = Promise.resolve();
       pages.forEach(function(html, pi){
         chain = chain.then(function(){
+          showToast('جاري تجهيز الصفحة ' + (pi + 1) + ' من ' + pages.length + '…');
           host.innerHTML = html;
           var imgs = Array.prototype.slice.call(host.querySelectorAll('img'));
           return Promise.all(imgs.map(function(im){ return im.complete ? 0 : new Promise(function(r){ im.onload = im.onerror = r; }); }));
