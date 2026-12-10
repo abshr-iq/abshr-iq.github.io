@@ -1,5 +1,5 @@
 // Abshr app service worker: keeps the app shell available offline.
-var CACHE = 'abshr-v3';
+var CACHE = 'abshr-v4';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){

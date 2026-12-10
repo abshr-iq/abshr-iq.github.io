@@ -2,6 +2,8 @@
 <html><head><meta charset="utf-8"><title>مؤسسة أبشر للتنمية والتطوير</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2e8a84"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
   var LANG = 'ar';
@@ -351,6 +353,13 @@
   td.select-cell{text-align:center}
   td.select-cell input{width:16px;height:16px}
 
+
+  .fs-back{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+  .fs-card{background:var(--surface,#fff);color:var(--text,#111);width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;text-align:center}
+  .fs-card h3{margin:0;font-size:1.1rem}
+  .fs-card .fs-name{font-size:.85rem;color:var(--text-muted,#666);word-break:break-all}
+  .fs-card button,.fs-card a{display:block;padding:14px;border-radius:12px;border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:inherit;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+  .fs-card .fs-main{background:var(--primary,#2e8a84);color:#fff;border-color:transparent}
   @media print{
     header.top .badge, .stats, .toolbar, td.actions, th:last-child,
     .select-col, td.select-cell,
@@ -956,15 +965,61 @@
       }
     };
   }
+  function isTouchApp(){
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+      navigator.standalone === true;
+  }
+  function mimeFor(name){
+    if(/\.xlsx$/i.test(name)) return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    if(/\.csv$/i.test(name)) return 'text/csv;charset=utf-8';
+    if(/\.json$/i.test(name)) return 'application/json';
+    if(/\.pdf$/i.test(name)) return 'application/pdf';
+    return 'text/plain;charset=utf-8';
+  }
+  function plainDownload(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+  // On phones / installed app, a download needs a fresh tap: show a sheet with a Share/Save button.
+  function showFileSheet(blob, filename){
+    var old = document.getElementById('fs-sheet'); if(old) old.remove();
+    var url = URL.createObjectURL(blob);
+    var back = document.createElement('div');
+    back.className = 'fs-back'; back.id = 'fs-sheet';
+    var card = document.createElement('div'); card.className = 'fs-card';
+    var h = document.createElement('h3'); h.textContent = 'الملف جاهز';
+    var nm = document.createElement('div'); nm.className = 'fs-name'; nm.textContent = filename;
+    var share = document.createElement('button'); share.className = 'fs-main'; share.textContent = 'حفظ / مشاركة الملف';
+    var open = document.createElement('a'); open.textContent = 'فتح الملف'; open.href = url; open.target = '_blank'; open.rel = 'noopener';
+    var close = document.createElement('button'); close.textContent = 'إغلاق';
+    card.appendChild(h); card.appendChild(nm); card.appendChild(share); card.appendChild(open); card.appendChild(close);
+    back.appendChild(card); document.body.appendChild(back);
+    function done(){ back.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); }
+    close.addEventListener('click', done);
+    back.addEventListener('click', function(e){ if(e.target === back) done(); });
+    share.addEventListener('click', function(){
+      var file;
+      try{ file = new File([blob], filename, { type: blob.type || mimeFor(filename) }); }catch(e){ file = null; }
+      if(file && navigator.canShare && navigator.canShare({ files: [file] })){
+        navigator.share({ files: [file] }).then(done).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          plainDownload(blob, filename);
+        });
+      }else{
+        plainDownload(blob, filename);
+      }
+    });
+  }
   function makeDownloadsAPI(){
     return {
       save: function(opts){
-        var blob = opts.data instanceof Blob ? opts.data : new Blob([opts.data], { type: 'text/plain;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url; a.download = opts.filename;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        var blob = opts.data instanceof Blob ? opts.data : new Blob([opts.data], { type: mimeFor(opts.filename) });
+        if(isTouchApp()) showFileSheet(blob, opts.filename);
+        else plainDownload(blob, opts.filename);
         return Promise.resolve();
       }
     };
@@ -1676,7 +1731,75 @@
     });
   });
 
+  function buildPdfReport(){
+    var entries = exportMembers();
+    var labels = EXPORT_HEADERS;
+    var PER_PAGE = 3;
+    var host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;';
+    document.body.appendChild(host);
+    var ids = [];
+    entries.forEach(function(e){ if(e.member.photoAssetId) ids.push(e.member.photoAssetId); if(e.member.idPhotoAssetId) ids.push(e.member.idPhotoAssetId); });
+    var photos = {};
+    return Promise.all(ids.map(function(id){ return loadPhoto(id).then(function(src){ photos[id] = src; }).catch(function(){}); })).then(function(){
+      function imgBox(id, cap){
+        var src = id && photos[id];
+        return '<div style="flex:1;text-align:center"><div style="font-size:11px;color:#666;margin-bottom:3px">' + esc(cap) + '</div>' +
+          (src ? '<img src="' + src + '" style="max-width:100%;max-height:150px;border:1px solid #ccc;border-radius:6px">' : '<div style="height:60px;line-height:60px;color:#aaa;font-size:12px">—</div>') + '</div>';
+      }
+      var pages = [];
+      for(var i = 0; i < entries.length; i += PER_PAGE){
+        var html = '<div style="width:794px;min-height:1123px;box-sizing:border-box;padding:28px;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;direction:rtl">' +
+          '<div style="font-weight:800;font-size:18px;border-bottom:2px solid #2e8a84;padding-bottom:6px;margin-bottom:12px">' + esc(T('مؤسسة أبشر للتنمية والتطوير')) + ' — ' + esc(new Date().toISOString().slice(0,10)) + '</div>';
+        entries.slice(i, i + PER_PAGE).forEach(function(e){
+          var row = baseExportRow(e.member, e.serial);
+          var cells = '';
+          row.forEach(function(v, ci){
+            if(v === '' || v == null || ci === 0) return;
+            cells += '<div style="width:33%;box-sizing:border-box;padding:2px 4px;font-size:12px"><span style="color:#666">' + esc(labels[ci]) + ':</span> <b>' + esc(v) + '</b></div>';
+          });
+          html += '<div style="border:1px solid #bbb;border-radius:8px;padding:10px;margin-bottom:12px;page-break-inside:avoid">' +
+            '<div style="font-weight:800;margin-bottom:6px">#' + esc(e.serial) + ' — ' + esc(e.member.name || '') + ' ' + esc(e.member.surname || '') + '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;margin-bottom:8px">' + cells + '</div>' +
+            '<div style="display:flex;gap:10px">' + imgBox(e.member.photoAssetId, T('الصورة الشخصية')) + imgBox(e.member.idPhotoAssetId, T('صورة الهوية')) + '</div></div>';
+        });
+        pages.push(html + '</div>');
+      }
+      var JsPDF = window.jspdf && window.jspdf.jsPDF;
+      if(!JsPDF || !window.html2canvas) throw new Error('libs');
+      var pdf = new JsPDF({ unit: 'pt', format: 'a4' });
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var chain = Promise.resolve();
+      pages.forEach(function(html, pi){
+        chain = chain.then(function(){
+          host.innerHTML = html;
+          var imgs = Array.prototype.slice.call(host.querySelectorAll('img'));
+          return Promise.all(imgs.map(function(im){ return im.complete ? 0 : new Promise(function(r){ im.onload = im.onerror = r; }); }));
+        }).then(function(){
+          return html2canvas(host.firstChild, { scale: 1.5, backgroundColor: '#fff', useCORS: true });
+        }).then(function(canvas){
+          if(pi > 0) pdf.addPage();
+          var h = Math.min(ph, pw * canvas.height / canvas.width);
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.8), 'JPEG', 0, 0, pw, h);
+        });
+      });
+      return chain.then(function(){ return pdf.output('blob'); });
+    }).then(function(blob){ host.remove(); return blob; }, function(err){ host.remove(); throw err; });
+  }
+
   els.printBtn.addEventListener('click', function(){
+    if(isTouchApp()){
+      els.printBtn.disabled = true;
+      showToast('جاري تجهيز ملف الطباعة…');
+      buildPdfReport().then(function(blob){
+        els.printBtn.disabled = false;
+        showFileSheet(blob, T('اعضاء-ابشر.pdf'));
+      }).catch(function(){
+        els.printBtn.disabled = false;
+        showToast('تعذر تجهيز ملف الطباعة، جرب مرة ثانية.', 'error');
+      });
+      return;
+    }
     var hasSelection = Object.keys(selectedIds).some(function(id){ return selectedIds[id]; });
     if(hasSelection){
       els.rows.querySelectorAll('tr').forEach(function(tr){
