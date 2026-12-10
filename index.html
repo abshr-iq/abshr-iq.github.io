@@ -1787,8 +1787,52 @@
     }).then(function(blob){ host.remove(); return blob; }, function(err){ host.remove(); throw err; });
   }
 
+
+  // ---------- Webcam capture for desktop browsers ----------
+  function openWebcam(input){
+    var back = document.createElement('div'); back.className = 'fs-back';
+    back.style.alignItems = 'center';
+    var card = document.createElement('div'); card.className = 'fs-card'; card.style.borderRadius = '18px';
+    var video = document.createElement('video'); video.autoplay = true; video.playsInline = true; video.muted = true;
+    video.style.cssText = 'width:100%;border-radius:12px;background:#000';
+    var snap = document.createElement('button'); snap.type = 'button'; snap.className = 'fs-main'; snap.textContent = 'التقاط الصورة';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'إلغاء';
+    var msg = document.createElement('div'); msg.className = 'fs-name';
+    card.appendChild(video); card.appendChild(msg); card.appendChild(snap); card.appendChild(cancel);
+    back.appendChild(card); document.body.appendChild(back);
+    var stream = null;
+    function stop(){ if(stream) stream.getTracks().forEach(function(t){ t.stop(); }); back.remove(); }
+    cancel.addEventListener('click', stop);
+    navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }).then(function(st){
+      stream = st; video.srcObject = st;
+    }).catch(function(){ msg.textContent = 'تعذر فتح الكاميرا. اسمح للموقع باستخدام الكاميرا أو اختر ملف.'; snap.disabled = true; });
+    snap.addEventListener('click', function(){
+      if(!video.videoWidth) return;
+      var c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+      c.getContext('2d').drawImage(video, 0, 0);
+      c.toBlob(function(blob){
+        var file = new File([blob], 'camera-' + Date.now() + '.jpg', { type: 'image/jpeg' });
+        var dt = new DataTransfer(); dt.items.add(file);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        stop();
+      }, 'image/jpeg', 0.92);
+    });
+  }
+  if(!isTouchApp() && navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    ['f-photo','f-id-photo','ef-photo','ef-id-photo'].forEach(function(id){
+      var input = document.getElementById(id);
+      if(!input) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'التقاط بكاميرا الكمبيوتر';
+      b.style.cssText = 'margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer';
+      b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openWebcam(input); });
+      input.insertAdjacentElement('afterend', b);
+    });
+  }
+
   els.printBtn.addEventListener('click', function(){
-    if(isTouchApp()){
+    if(true){
       els.printBtn.disabled = true;
       showToast('جاري تجهيز ملف الطباعة…');
       buildPdfReport().then(function(blob){
