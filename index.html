@@ -200,6 +200,13 @@
   .date-sel select{flex:1 1 0;min-width:0;padding:10px 6px}
   .date-sel select.year{flex:1.3 1 0}
   .field-error{border-color:var(--danger)!important}
+  .ref-tag{display:block;font-size:.75rem;color:var(--primary);margin-top:2px}
+  .ef-session{max-width:720px;margin:24px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px}
+  .ef-session h3{margin:0 0 4px;font-size:1rem}
+  .ef-session-hint{margin:0 0 10px;color:var(--text-muted);font-size:.85rem}
+  .ef-row,.trash-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+  .ef-row small,.trash-row small{display:block;color:var(--text-muted)}
+  .trash-actions{display:flex;gap:6px;flex-wrap:wrap}
   .serial-filter{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:.85rem}
   .serial-filter input{width:84px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;font:inherit;color:var(--text)}
   button{font:inherit;cursor:pointer;border:none}
@@ -489,8 +496,8 @@
       </div>
       <div id="ef-dup-warning" class="dup-warning" hidden></div>
       <div class="grid-2">
-        <label for="ef-area">منطقة السكن<input type="text" id="ef-area" autocomplete="off"></label>
-        <label for="ef-job">المهنة<input type="text" id="ef-job" autocomplete="off"></label>
+        <label for="ef-area">منطقة السكن<input type="text" id="ef-area" list="areas-datalist" autocomplete="off"></label>
+        <label for="ef-job">المهنة<input type="text" id="ef-job" list="jobs-datalist" autocomplete="off"></label>
       </div>
       <div class="grid-2">
         <label for="ef-center">الموقع<input type="text" id="ef-center" autocomplete="off"></label>
@@ -506,14 +513,22 @@
           <div class="photo-preview" id="ef-id-photo-preview" hidden><img id="ef-id-photo-preview-img" alt=""><button type="button" class="icon-btn" id="ef-id-photo-remove-btn" aria-label="إزالة الصورة"><svg><use href="#i-x"></use></svg></button></div>
         </label>
       </div>
+      <label for="ef-ref">عن طريق (منو جابه)<input type="text" id="ef-ref" list="ref-datalist" autocomplete="off" placeholder="مثلاً: ام ياسمين"></label>
       <label for="ef-notes">ملاحظات<textarea id="ef-notes" rows="2"></textarea></label>
       <div class="modal-actions">
+        <button type="button" class="btn secondary" id="ef-cancel-edit" hidden>إلغاء التعديل</button>
         <button type="submit" class="btn" id="ef-save-btn">حفظ العضو</button>
       </div>
     </form>
+    <div id="ef-session" class="ef-session" hidden>
+      <h3>إدخالاتك بهذي الجلسة</h3>
+      <p class="ef-session-hint">إذا غلطت بشي، اضغط «تعديل» وصلّحه.</p>
+      <div id="ef-session-list"></div>
+    </div>
   </div>
 </div>
 
+<datalist id="areas-datalist"></datalist><datalist id="jobs-datalist"></datalist><datalist id="ref-datalist"></datalist>
 <div id="admin-view" hidden>
 <div class="wrap">
   <header class="top">
@@ -585,6 +600,7 @@
     <button class="btn secondary" id="export-csv-btn"><svg><use href="#i-file"></use></svg>تصدير لجوجل شيت (CSV)</button>
     <button class="btn secondary" id="print-btn"><svg><use href="#i-print"></use></svg>طباعة</button>
     <button class="btn secondary" id="backup-btn"><svg><use href="#i-file"></use></svg>نسخة احتياطية</button>
+    <button class="btn secondary" id="trash-btn"><svg><use href="#i-trash"></use></svg>المحذوفات <span id="trash-count" class="num"></span></button>
     <button class="btn secondary" id="export-followup-btn"><svg><use href="#i-file"></use></svg>تصدير المحتاجين متابعة</button>
     <button class="btn" id="add-btn"><svg><use href="#i-plus"></use></svg>إضافة عضو</button>
   </section>
@@ -655,8 +671,8 @@
         <label for="f-family">عدد أفراد الأسرة<input type="text" inputmode="numeric" pattern="[0-9]*" id="f-family" autocomplete="off"></label>
       </div>
       <div class="grid-2">
-        <label for="f-area">منطقة السكن<input type="text" id="f-area" autocomplete="off"></label>
-        <label for="f-job">المهنة<input type="text" id="f-job" autocomplete="off"></label>
+        <label for="f-area">منطقة السكن<input type="text" id="f-area" list="areas-datalist" autocomplete="off"></label>
+        <label for="f-job">المهنة<input type="text" id="f-job" list="jobs-datalist" autocomplete="off"></label>
       </div>
       <div class="grid-2">
         <label for="f-center">الموقع
@@ -685,6 +701,7 @@
           <div class="photo-preview" id="id-photo-preview" hidden><img id="id-photo-preview-img" alt=""><button type="button" class="icon-btn" id="id-photo-remove-btn" aria-label="إزالة الصورة"><svg><use href="#i-x"></use></svg></button></div>
         </label>
       </div>
+      <label for="f-ref">عن طريق (منو جابه)<input type="text" id="f-ref" list="ref-datalist" autocomplete="off" placeholder="مثلاً: ام ياسمين"></label>
       <label for="f-notes">ملاحظات<textarea id="f-notes" rows="2"></textarea></label>
       <div class="modal-actions">
         <button type="button" class="btn secondary" id="cancel-btn">إلغاء</button>
@@ -702,6 +719,17 @@
     </div>
     <p style="margin:0 0 12px;color:var(--text-muted);font-size:.86rem;line-height:1.6">أي شخص ينشئ حساباً يظهر هنا بحالة «بانتظار الموافقة». اختر له «موظف» ليضيف أعضاء فقط، أو «مدير» ليرى السجل كاملاً.</p>
     <div class="users-list" id="users-list"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="trash-backdrop" hidden="">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="trash-title">
+    <div class="modal-head">
+      <h2 id="trash-title">المحذوفات</h2>
+      <button class="icon-btn" id="close-trash-btn" aria-label="إغلاق"><svg><use href="#i-x"></use></svg></button>
+    </div>
+    <p style="margin:0 0 12px;color:var(--text-muted);font-size:.86rem;line-height:1.6">العضو المحذوف يبقى هنا. تكدر ترجعه للسجل، أو تحذفه نهائياً.</p>
+    <div class="log-list" id="trash-list"></div>
   </div>
 </div>
 
@@ -896,6 +924,84 @@
     try{ el.focus(); }catch(_){}
     var off = function(){ el.classList.remove('field-error'); el.removeEventListener('input', off); el.removeEventListener('change', off); };
     el.addEventListener('input', off); el.addEventListener('change', off);
+  }
+
+  // ---------- Fixed spellings for areas and occupations ----------
+  // Different spellings of the same area/job ("الساعة" / "منطقة الساعة") are
+  // matched by a key and saved with one spelling, so filters and stats agree.
+  var KNOWN_AREAS = ['17 تموز','الجديدة','الرفاعي','الساعة','الشفاء','القديمة','القوسيات','المالية','المنصور','باب البيض','باب الجديد','الجامع الكبير','جامع عمر الأسود','حاوي الكنيسة','حضيرة السادة','حمام المنقوشة','حي القدس','حي المثنى','حي النور','الخزرج','راس الكور','الزنجيلي','سومر','شارع فاروق','الطوالب','عبد خوب','الكوازين','المحاربين','المكاوي','الميدان','باب الطوب','باب سنجار','النبي يونس','الزهور','الحدباء','الموصل الجديدة','وادي حجر','اليرموك','الإصلاح الزراعي','المهندسين','الضباط'];
+  var KNOWN_JOBS = ['ربة بيت','كاسب','موظف','موظفة','متقاعد','متقاعدة','طالب','طالبة','معلم','معلمة','مهندس','مهندسة','طبيب','طبيبة','ممرض','ممرضة','عسكري','شرطي','سائق','عامل','عاطل عن العمل'];
+  function textKey(v){
+    var k = toLatinDigits(v).trim().replace(/\u0640/g, '')
+      .replace(/[\u064B-\u0652]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/\s+/g, ' ');
+    return k;
+  }
+  function areaKey(v){
+    var k = textKey(v).replace(/^(حي|منطقه|محله|منطقة)\s+/, '').replace(/\s/g, '');
+    return k.replace(/^ال/, '');
+  }
+  function jobKey(v){
+    var k = textKey(v).replace(/\s/g, '');
+    if(/^(ربه|رب|ربت)(بيت|منزل)$/.test(k) || k === 'ربهالبيت') return 'ربهبيت';
+    return k;
+  }
+  function tidy(v){ return String(v == null ? '' : v).trim().replace(/\s+/g, ' '); }
+  function canonFrom(list, keyFn, v, extra){
+    v = tidy(v); if(!v) return '';
+    var k = keyFn(v), i;
+    for(i = 0; i < list.length; i++){ if(keyFn(list[i]) === k) return list[i]; }
+    if(extra){ for(i = 0; i < extra.length; i++){ if(keyFn(extra[i]) === k) return extra[i]; } }
+    return v;
+  }
+  function canonArea(v){ return canonFrom(KNOWN_AREAS, areaKey, v, typeof members !== 'undefined' ? mostCommonSpellings('residenceArea', areaKey) : null); }
+  function canonJob(v){ return canonFrom(KNOWN_JOBS, jobKey, v, typeof members !== 'undefined' ? mostCommonSpellings('occupation', jobKey) : null); }
+  // For each key, the spelling used most often in the registry.
+  function mostCommonSpellings(field, keyFn){
+    var byKey = {};
+    (members || []).forEach(function(m){
+      var v = tidy(m[field]); if(!v) return;
+      var k = keyFn(v); byKey[k] = byKey[k] || {}; byKey[k][v] = (byKey[k][v] || 0) + 1;
+    });
+    return Object.keys(byKey).map(function(k){
+      var c = byKey[k]; return Object.keys(c).sort(function(a, b){ return c[b] - c[a]; })[0];
+    });
+  }
+  function displayArea(v){ return canonFrom(KNOWN_AREAS, areaKey, v, mostCommonSpellings('residenceArea', areaKey)); }
+  function displayJob(v){ return canonFrom(KNOWN_JOBS, jobKey, v, mostCommonSpellings('occupation', jobKey)); }
+  // Who brought the member: the new field, or "من طرف ..." written in the notes.
+  function refOf(m){
+    if(m.referredBy) return tidy(m.referredBy);
+    var mt = /(?:من\s*)?طرف\s+(.+)/.exec(m.notes || '');
+    return mt ? tidy(mt[1]) : '';
+  }
+  function refKey(v){ return textKey(v).replace(/\s/g, ''); }
+  function fillDatalists(){
+    var areas = KNOWN_AREAS.slice(), jobs = KNOWN_JOBS.slice(), refs = [];
+    try{
+      mostCommonSpellings('residenceArea', areaKey).forEach(function(a){ if(canonFrom(areas, areaKey, a) === a && areas.indexOf(a) === -1) areas.push(a); });
+      mostCommonSpellings('occupation', jobKey).forEach(function(j){ if(canonFrom(jobs, jobKey, j) === j && jobs.indexOf(j) === -1) jobs.push(j); });
+      var seen = {};
+      (members || []).concat(mySessionSubmissions.map(function(s){ return s.payload || {}; })).forEach(function(m){
+        var r = refOf(m); if(r && !seen[refKey(r)]){ seen[refKey(r)] = true; refs.push(r); }
+      });
+    }catch(_){}
+    function opts(list){ return list.sort(function(a, b){ return a.localeCompare(b, 'ar'); }).map(function(v){ return '<option value="' + esc(v) + '">'; }).join(''); }
+    document.getElementById('areas-datalist').innerHTML = opts(areas);
+    document.getElementById('jobs-datalist').innerHTML = opts(jobs);
+    document.getElementById('ref-datalist').innerHTML = opts(refs);
+  }
+  // Saving "referredBy" is new. If the database rules refuse the new field,
+  // save without it and keep the name in the notes instead.
+  function writeWithRefFallback(doWrite, payload){
+    return doWrite(payload).catch(function(err){
+      if(!(err && err.code === 'permission-denied') || !('referredBy' in payload)) throw err;
+      var copy = Object.assign({}, payload);
+      var ref = copy.referredBy; delete copy.referredBy;
+      if(ref && (copy.notes || '').indexOf(ref) === -1) copy.notes = (copy.notes ? copy.notes + ' — ' : '') + 'من طرف ' + ref;
+      return doWrite(copy);
+    });
   }
 
   var els = {
@@ -1210,7 +1316,7 @@
 
   function distinctAreas(){
     var set = {};
-    members.forEach(function(m){ if(m.residenceArea) set[m.residenceArea] = true; });
+    members.forEach(function(m){ if(m.residenceArea){ var d = displayArea(m.residenceArea); set[d] = true; } });
     return Object.keys(set).sort(function(a,b){ return a.localeCompare(b,'ar'); });
   }
 
@@ -1272,7 +1378,7 @@
     var statusFilter = els.filterStatus.value;
     return members.filter(function(m){
       if(centerFilter && m.votingCenter !== centerFilter) return false;
-      if(areaFilter && m.residenceArea !== areaFilter) return false;
+      if(areaFilter && areaKey(m.residenceArea || '') !== areaKey(areaFilter)) return false;
       if(statusFilter && (m.status || '') !== statusFilter) return false;
       if(serialFrom != null || serialTo != null){
         var serial = members.indexOf(m) + 1;
@@ -1285,6 +1391,7 @@
              (m.phone||'').toLowerCase().indexOf(q) !== -1 ||
              (m.residenceArea||'').toLowerCase().indexOf(q) !== -1 ||
              (m.occupation||'').toLowerCase().indexOf(q) !== -1 ||
+             refOf(m).toLowerCase().indexOf(q) !== -1 ||
              (age != null && String(age).indexOf(q) !== -1);
     });
   }
@@ -1308,6 +1415,7 @@
         (m.photoAssetId ? '<img class="avatar" data-photo="'+esc(m.photoAssetId)+'" alt="">' : '') +
         '<span' + (duplicateMemberIds[m.id] ? ' class="dup-name"' : '') + '>'+esc(m.name||'—')+
           (duplicateMemberIds[m.id] ? '<span class="dup-tag">مكرر</span>' : '') +
+          (refOf(m) ? '<span class="ref-tag">عن طريق: '+esc(refOf(m))+'</span>' : '') +
           (m.lastEditedBy ? '<span class="last-edit">آخر تعديل: '+esc(m.lastEditedBy)+' · '+esc(fmtDateTime(m.lastEditedAt))+'</span>' : '') +
         '</span></div>' +
       '</td>' +
@@ -1334,6 +1442,8 @@
 
   function render(){
     updateFilterOptions();
+    fillDatalists();
+    var tc = document.getElementById('trash-count'); if(tc) tc.textContent = trashed.length ? '(' + trashed.length + ')' : '';
     updateStats();
     var list = filteredMembers();
     var serialById = {};
@@ -1373,10 +1483,10 @@
         var member = members.find(function(m){ return m.id === id; });
         pendingDeleteId = null;
         if(!dbAPI){ showToast('التخزين غير متاح، جرب مرة ثانية.', 'error'); render(); return; }
-        dbAPI.collection('members').doc(id).delete().then(function(){
-          return dbAPI.collection('log').add(logEntry('delete', member ? member.name : '', editorName));
-        }).then(function(){
-          showToast('تم حذف العضو.');
+        trashMember(id).then(function(soft){
+          return dbAPI.collection('log').add(logEntry('delete', member ? member.name : '', editorName)).then(function(){ return soft; });
+        }).then(function(soft){
+          showToast(soft ? 'تم الحذف — تكدر ترجعه من «المحذوفات».' : 'تم حذف العضو.');
         }).catch(function(){
           showToast('تعذر حذف العضو، جرب مرة ثانية.', 'error');
         });
@@ -1411,6 +1521,7 @@
     els.fPhone.value = member ? (member.phone||'') : '';
     els.fFamily.value = member && (member.familySize||member.familySize===0) ? member.familySize : '';
     els.fArea.value = member ? (member.residenceArea||'') : '';
+    document.getElementById('f-ref').value = member ? refOf(member) : '';
     els.fJob.value = member ? (member.occupation||'') : '';
     els.fCenter.value = member ? (member.votingCenter||'') : '';
     els.fDate.value = member ? (member.joinDate||'') : '';
@@ -1546,8 +1657,9 @@
       gender: els.fGender.value,
       phone: cleanPhone(els.fPhone.value),
       familySize: parseFamily(els.fFamily.value),
-      residenceArea: els.fArea.value.trim(),
-      occupation: els.fJob.value.trim(),
+      residenceArea: canonArea(els.fArea.value),
+      occupation: canonJob(els.fJob.value),
+      referredBy: tidy(document.getElementById('f-ref').value),
       votingCenter: els.fCenter.value.trim(),
       joinDate: els.fDate.value,
       birthDate: els.fBirth.value,
@@ -1609,9 +1721,9 @@
         payload.createdBy = editorName;
         payload.createdAt = payload.lastEditedAt;
       }
-      var writeP = wasEditing
-        ? dbAPI.collection('members').doc(targetId).update(payload)
-        : dbAPI.collection('members').add(payload);
+      var writeP = writeWithRefFallback(function(p){
+        return wasEditing ? dbAPI.collection('members').doc(targetId).update(p) : dbAPI.collection('members').add(p);
+      }, payload);
       closeModal();
       writeP.then(function(){
         return dbAPI.collection('log').add(logEntry(wasEditing ? 'edit' : 'add', name, editorName));
@@ -1639,7 +1751,7 @@
 
   // ---------- Export (Excel/CSV/print) — admin only ----------
 
-  var EXPORT_HEADERS_AR = ['الرقم التسلسلي','الاسم','اللقب','اسم الأم','الجنس','رقم الهاتف','منطقة السكن','المهنة','عدد أفراد الأسرة','الموقع','تاريخ الميلاد','العمر','تاريخ الانتماء','حالة المتابعة','ملاحظات'];
+  var EXPORT_HEADERS_AR = ['الرقم التسلسلي','الاسم','اللقب','اسم الأم','الجنس','رقم الهاتف','منطقة السكن','المهنة','عدد أفراد الأسرة','الموقع','تاريخ الميلاد','العمر','تاريخ الانتماء','حالة المتابعة','ملاحظات','عن طريق'];
   var EXPORT_HEADERS = EXPORT_HEADERS_AR.map(T);
 
   function baseExportRow(m, serial){
@@ -1650,7 +1762,7 @@
       (m.familySize || m.familySize === 0) ? m.familySize : '',
       m.votingCenter || '', m.birthDate || '',
       (function(){ var a = calcAge(m.birthDate); return a == null ? '' : a; })(),
-      m.joinDate || '', T(STATUS_LABELS[m.status] || ''), m.notes || ''
+      m.joinDate || '', T(STATUS_LABELS[m.status] || ''), m.notes || '', refOf(m)
     ];
   }
 
@@ -1741,6 +1853,7 @@
       return downloadsAPI.save({ filename: T('نسخة-احتياطية-') + today + '.zip', data: blob });
     }).then(function(){
       els.backupBtn.disabled = false;
+      try{ localStorage.setItem(BACKUP_KEY, String(Date.now())); }catch(_){}
       showToast('تم تجهيز نسخة احتياطية كاملة (' + members.length + ' عضو' + (missing ? '، ' + missing + ' صورة ناقصة' : '') + ').');
     }).catch(function(){
       els.backupBtn.disabled = false;
@@ -2025,7 +2138,11 @@
 
     // Top residence areas
     var areaCounts = {};
-    members.forEach(function(m){ if(m.residenceArea) areaCounts[m.residenceArea] = (areaCounts[m.residenceArea]||0) + 1; });
+    members.forEach(function(m){ if(m.residenceArea){ var d = displayArea(m.residenceArea); areaCounts[d] = (areaCounts[d]||0) + 1; } });
+    var refCounts = {}, refLabel = {};
+    members.forEach(function(m){ var r = refOf(m); if(!r) return; var k = refKey(r); refLabel[k] = refLabel[k] || r; refCounts[k] = (refCounts[k]||0) + 1; });
+    var refRows = Object.keys(refCounts).map(function(k){ return { label: refLabel[k], value: refCounts[k] }; })
+      .sort(function(a,b){ return b.value - a.value; }).slice(0, 10);
     var areaRows = Object.keys(areaCounts).map(function(a){ return { label: a, value: areaCounts[a] }; })
       .sort(function(a,b){ return b.value - a.value; }).slice(0, 8);
 
@@ -2049,7 +2166,8 @@
       barChartHTML('الجنس', genderRows) +
       barChartHTML('أعلى مناطق السكن كثافة', areaRows.length ? areaRows : [{ label: '—', value: 0 }]) +
       barChartHTML('حالة المتابعة', statusRows) +
-      barChartHTML('عدد الإضافات حسب الموظف', editorRows.length ? editorRows : [{ label: '—', value: 0 }]);
+      barChartHTML('عدد الإضافات حسب الموظف', editorRows.length ? editorRows : [{ label: '—', value: 0 }]) +
+      barChartHTML('حسب المصدر (عن طريق)', refRows.length ? refRows : [{ label: '—', value: 0 }]);
   }
 
   els.chartsBtn.addEventListener('click', function(){ renderCharts(); els.chartsBackdrop.hidden = false; });
@@ -2095,10 +2213,10 @@
         var member = members.find(function(m){ return m.id === id; });
         pendingDupDeleteId = null;
         if(!dbAPI || !member){ renderDuplicates(); return; }
-        dbAPI.collection('members').doc(id).delete().then(function(){
-          return dbAPI.collection('log').add(logEntry('delete', member.name, editorName));
-        }).then(function(){
-          showToast('تم حذف العضو.');
+        trashMember(id).then(function(soft){
+          return dbAPI.collection('log').add(logEntry('delete', member.name, editorName)).then(function(){ return soft; });
+        }).then(function(soft){
+          showToast(soft ? 'تم الحذف — تكدر ترجعه من «المحذوفات».' : 'تم حذف العضو.');
           renderDuplicates();
         }).catch(function(){
           showToast('تعذر حذف العضو، جرب مرة ثانية.', 'error');
@@ -2130,9 +2248,10 @@
     'تاريخ الانتماء': 'joinDate',
     'حالة المتابعة': 'status',
     'ملاحظات': 'notes',
+    'عن طريق': 'referredBy',
     'Name': 'name', 'Surname': 'surname', "Mother's name": 'motherName', 'Gender': 'gender', 'Phone': 'phone',
     'Residence area': 'residenceArea', 'Occupation': 'occupation', 'Family size': 'familySize', 'Location': 'votingCenter',
-    'Date of birth': 'birthDate', 'Age': null, 'Join date': 'joinDate', 'Follow-up status': 'status', 'Notes': 'notes'
+    'Date of birth': 'birthDate', 'Age': null, 'Join date': 'joinDate', 'Follow-up status': 'status', 'Notes': 'notes', 'Referred by': 'referredBy'
   };
   var STATUS_REVERSE = { 'لم يتم التواصل':'not_contacted','تم التواصل':'contacted','مؤكد':'confirmed','يحتاج متابعة':'needs_followup','Not contacted':'not_contacted','Contacted':'contacted','Confirmed':'confirmed','Needs follow-up':'needs_followup' };
   var pendingImportRows = [];
@@ -2151,6 +2270,9 @@
           if(key === 'gender'){ val = (val === 'ذكر' || val.toLowerCase() === 'male') ? 'male' : (val === 'أنثى' || val.toLowerCase() === 'female') ? 'female' : ''; }
           if(key === 'status'){ val = STATUS_REVERSE[val] || ''; }
           if(key === 'familySize'){ val = parseFamily(val); if(val === null || isNaN(val) || val < 1 || val > 30) val = null; }
+          if(key === 'residenceArea'){ val = canonArea(val); }
+          if(key === 'occupation'){ val = canonJob(val); }
+          if(key === 'phone'){ val = cleanPhone(val); }
           out[key] = val;
         });
         return out;
@@ -2266,6 +2388,7 @@
     var phone = empEls.phone.value.trim();
     if(!name && !phone){ empEls.dupWarning.hidden = true; return; }
     var match = mySessionSubmissions.find(function(s){
+      if(empEditing && s === empEditing) return false;
       if(phone && s.phone && s.phone === phone) return true;
       if(name && s.name && s.name === name) return true;
       return false;
@@ -2280,13 +2403,56 @@
   empEls.name.addEventListener('input', checkEmpDuplicate);
   empEls.phone.addEventListener('input', checkEmpDuplicate);
 
+  // ---------- Employee: this session's entries, with edit ----------
+  var empEditing = null;
+  function resetEmpForm(){
+    empEditing = null;
+    empEls.form.reset();
+    empPendingPhoto = null;
+    empPendingIdPhoto = null;
+    empEls.photoPreview.hidden = true;
+    empEls.idPhotoPreview.hidden = true;
+    empEls.dupWarning.hidden = true;
+    empEls.saveBtn.textContent = 'حفظ العضو';
+    document.getElementById('ef-cancel-edit').hidden = true;
+    renderEmpSession();
+    fillDatalists();
+    empEls.name.focus();
+  }
+  function renderEmpSession(){
+    var box = document.getElementById('ef-session'), list = document.getElementById('ef-session-list');
+    var items = mySessionSubmissions.filter(function(s){ return s.id; });
+    box.hidden = !items.length;
+    list.innerHTML = items.slice().reverse().map(function(s){
+      var p = s.payload || {};
+      return '<div class="ef-row"><div><b>' + esc(s.displayName) + '</b><small>' + esc(p.phone || '—') + ' · ' + esc(p.residenceArea || '—') + ' · أفراد الأسرة: ' + esc(p.familySize == null ? '—' : p.familySize) + '</small></div>' +
+        '<button type="button" class="btn secondary" data-emp-edit="' + esc(s.id) + '">تعديل</button></div>';
+    }).join('');
+    list.querySelectorAll('[data-emp-edit]').forEach(function(b){ b.addEventListener('click', function(){
+      var s = mySessionSubmissions.find(function(x){ return x.id === b.dataset.empEdit; }); if(!s) return;
+      var p = s.payload || {};
+      empEditing = s;
+      empEls.name.value = p.name || ''; empEls.surname.value = p.surname || ''; empEls.mother.value = p.motherName || '';
+      empEls.gender.value = p.gender || ''; empEls.phone.value = p.phone || '';
+      empEls.family.value = p.familySize == null ? '' : p.familySize;
+      empEls.area.value = p.residenceArea || ''; empEls.job.value = p.occupation || ''; empEls.center.value = p.votingCenter || '';
+      empEls.date.value = p.joinDate || ''; empEls.birth.value = p.birthDate || ''; empEls.notes.value = p.notes || '';
+      document.getElementById('ef-ref').value = p.referredBy || '';
+      empEls.saveBtn.textContent = 'حفظ التعديل';
+      document.getElementById('ef-cancel-edit').hidden = false;
+      showEmpToast('تعديل «' + s.displayName + '» — الصور المحفوظة تبقى إذا ما رفعت صور جديدة.');
+      empEls.form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }); });
+  }
+  document.getElementById('ef-cancel-edit').addEventListener('click', resetEmpForm);
+
   empEls.form.addEventListener('submit', function(e){
     e.preventDefault();
     var name = empEls.name.value.trim();
     if(!name){ empEls.name.focus(); return; }
     var bad = checkMemberFields({ phone: empEls.phone, family: empEls.family, birth: empEls.birth, date: empEls.date });
     if(bad){ showEmpToast(bad.msg, 'error'); flagField(bad.el); return; }
-    if(!empPendingIdPhoto){
+    if(!empPendingIdPhoto && !(empEditing && empEditing.payload.idPhotoAssetId)){
       showEmpToast('صورة الهوية إلزامية — ارفعها قبل الحفظ.', 'error');
       empEls.idPhoto.focus();
       return;
@@ -2299,33 +2465,50 @@
       gender: empEls.gender.value,
       phone: cleanPhone(empEls.phone.value),
       familySize: parseFamily(empEls.family.value),
-      residenceArea: empEls.area.value.trim(),
-      occupation: empEls.job.value.trim(),
+      residenceArea: canonArea(empEls.area.value),
+      occupation: canonJob(empEls.job.value),
+      referredBy: tidy(document.getElementById('ef-ref').value),
       votingCenter: empEls.center.value.trim(),
       joinDate: empEls.date.value,
       birthDate: empEls.birth.value,
       notes: empEls.notes.value.trim(),
-      photoAssetId: null,
-      idPhotoAssetId: null
+      photoAssetId: empEditing ? (empEditing.payload.photoAssetId || null) : null,
+      idPhotoAssetId: empEditing ? (empEditing.payload.idPhotoAssetId || null) : null
     };
+    var editingEntry = empEditing;
 
     function finalizeEmpSubmit(){
+      if(editingEntry){
+        payload.lastEditedBy = editorName;
+        payload.lastEditedAt = new Date().toISOString();
+        writeWithRefFallback(function(p){ return dbAPI.collection('members').doc(editingEntry.id).update(p); }, payload).then(function(){
+          return dbAPI.collection('log').add(logEntry('edit', name, editorName));
+        }).then(function(){
+          editingEntry.payload = Object.assign({}, editingEntry.payload, payload);
+          editingEntry.name = name.toLowerCase(); editingEntry.phone = payload.phone; editingEntry.displayName = name;
+          showEmpToast('تم حفظ التعديل ✅');
+          resetEmpForm();
+        }).catch(function(err){
+          if(err && err.code === 'permission-denied'){
+            showEmpToast('التعديل يحتاج صلاحية من المدير — بلّغ المدير بالتصحيح.', 'error');
+          } else {
+            showEmpToast('صار خطأ أثناء الحفظ، جرب مرة ثانية.', 'error');
+          }
+        });
+        return;
+      }
       payload.lastEditedBy = editorName;
       payload.lastEditedAt = new Date().toISOString();
       payload.createdBy = editorName;
       payload.createdAt = payload.lastEditedAt;
-      dbAPI.collection('members').add(payload).then(function(){
+      var newId = null;
+      writeWithRefFallback(function(p){ return dbAPI.collection('members').add(p); }, payload).then(function(ref){
+        newId = ref && ref.id;
         return dbAPI.collection('log').add(logEntry('add', name, editorName));
       }).then(function(){
-        mySessionSubmissions.push({ name: name.toLowerCase(), phone: payload.phone, displayName: name });
+        mySessionSubmissions.push({ id: newId, payload: Object.assign({}, payload), name: name.toLowerCase(), phone: payload.phone, displayName: name });
         showEmpToast('تم حفظ بيانات العضو ✅');
-        empEls.form.reset();
-        empPendingPhoto = null;
-        empPendingIdPhoto = null;
-        empEls.photoPreview.hidden = true;
-        empEls.idPhotoPreview.hidden = true;
-        empEls.dupWarning.hidden = true;
-        empEls.name.focus();
+        resetEmpForm();
       }).catch(function(err){
         if(err && err.code === 'permission-denied'){
           showEmpToast('انسحبت صلاحيتك — تواصل مع صاحب السجل.', 'error');
@@ -2368,11 +2551,67 @@
     }).catch(function(){ /* best-effort */ });
   }
 
+  // ---------- Trash (soft delete) and backup reminder ----------
+  var trashed = [];
+  // Resolves true when the member went to the trash, false when the database
+  // refused the trash fields and it was deleted for good (old behaviour).
+  function trashMember(id){
+    return dbAPI.collection('members').doc(id).update({ deleted: true, deletedAt: new Date().toISOString(), deletedBy: editorName })
+      .then(function(){ return true; })
+      .catch(function(err){
+        if(err && err.code === 'permission-denied') return dbAPI.collection('members').doc(id).delete().then(function(){ return false; });
+        throw err;
+      });
+  }
+  var pendingPurgeId = null;
+  function renderTrash(){
+    var list = document.getElementById('trash-list');
+    if(!trashed.length){ list.innerHTML = '<div class="log-empty">ما فيه محذوفات.</div>'; return; }
+    list.innerHTML = trashed.map(function(m){
+      var actions = pendingPurgeId === m.id
+        ? '<span>حذف نهائي؟ ما ينرجع.</span><button type="button" class="btn secondary" data-trash-cancel="' + esc(m.id) + '">إلغاء</button><button type="button" class="btn danger" data-trash-purge-ok="' + esc(m.id) + '">تأكيد</button>'
+        : '<button type="button" class="btn secondary" data-trash-restore="' + esc(m.id) + '">إرجاع</button><button type="button" class="btn danger" data-trash-purge="' + esc(m.id) + '">حذف نهائي</button>';
+      return '<div class="trash-row"><div><b>' + esc(m.name || 'بدون اسم') + '</b><small>' + esc(m.phone || '') + ' · حذفه ' + esc(m.deletedBy || '—') + ' · ' + esc(fmtDateTime(m.deletedAt)) + '</small></div><div class="trash-actions">' + actions + '</div></div>';
+    }).join('');
+    list.querySelectorAll('[data-trash-restore]').forEach(function(b){ b.addEventListener('click', function(){
+      var id = b.dataset.trashRestore, m = trashed.find(function(x){ return x.id === id; });
+      dbAPI.collection('members').doc(id).update({ deleted: false, lastEditedBy: editorName, lastEditedAt: new Date().toISOString() }).then(function(){
+        showToast('رجع العضو للسجل.');
+        return dbAPI.collection('log').add(logEntry('edit', m ? m.name : '', editorName));
+      }).catch(function(){ showToast('تعذر إرجاع العضو، جرب مرة ثانية.', 'error'); });
+    }); });
+    list.querySelectorAll('[data-trash-purge]').forEach(function(b){ b.addEventListener('click', function(){ pendingPurgeId = b.dataset.trashPurge; renderTrash(); }); });
+    list.querySelectorAll('[data-trash-cancel]').forEach(function(b){ b.addEventListener('click', function(){ pendingPurgeId = null; renderTrash(); }); });
+    list.querySelectorAll('[data-trash-purge-ok]').forEach(function(b){ b.addEventListener('click', function(){
+      var id = b.dataset.trashPurgeOk; pendingPurgeId = null;
+      dbAPI.collection('members').doc(id).delete().then(function(){ showToast('انحذف نهائياً.'); })
+        .catch(function(){ showToast('تعذر الحذف، جرب مرة ثانية.', 'error'); renderTrash(); });
+    }); });
+  }
+  document.getElementById('trash-btn').addEventListener('click', function(){ pendingPurgeId = null; renderTrash(); document.getElementById('trash-backdrop').hidden = false; });
+  document.getElementById('close-trash-btn').addEventListener('click', function(){ document.getElementById('trash-backdrop').hidden = true; });
+  document.getElementById('trash-backdrop').addEventListener('click', function(e){ if(e.target.id === 'trash-backdrop') e.target.hidden = true; });
+
+  var BACKUP_KEY = 'abshr-last-backup', backupReminded = false;
+  function maybeRemindBackup(){
+    if(backupReminded || !members.length) return;
+    backupReminded = true;
+    var last = 0; try{ last = +localStorage.getItem(BACKUP_KEY) || 0; }catch(_){}
+    if(Date.now() - last > 7 * 24 * 3600 * 1000){
+      setTimeout(function(){ showToast(last ? 'صار أكثر من أسبوع من آخر نسخة احتياطية — اضغط «نسخة احتياطية».' : 'ما أخذت نسخة احتياطية من هذا الجهاز بعد — اضغط «نسخة احتياطية».'); }, 1500);
+    }
+  }
+
   function startAdmin(){
     showView('admin');
     migrateLegacyIfNeeded().then(function(){
       membersUnsub = dbAPI.collection('members').onSnapshot(function(snap){
-        members = snap.docs.map(function(d){ return Object.assign({ id: d.id }, d.data()); });
+        var all = snap.docs.map(function(d){ return Object.assign({ id: d.id }, d.data()); });
+        members = all.filter(function(m){ return !m.deleted; });
+        trashed = all.filter(function(m){ return m.deleted; });
+        trashed.sort(function(a, b){ return String(b.deletedAt || '').localeCompare(String(a.deletedAt || '')); });
+        if(!document.getElementById('trash-backdrop').hidden) renderTrash();
+        maybeRemindBackup();
         members.sort(function(a, b){ return String(a.createdAt || a.lastEditedAt || '').localeCompare(String(b.createdAt || b.lastEditedAt || '')); });
         render();
       }, function(){ showToast('انقطع الاتصال بقاعدة البيانات، جرب تحديث الصفحة.', 'error'); });
@@ -2391,6 +2630,7 @@
 
   function startEmployee(){
     showView('employee');
+    fillDatalists();
   }
 
   // ---------- Users management ----------
