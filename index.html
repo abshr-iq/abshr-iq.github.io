@@ -196,6 +196,10 @@
     outline:2px solid var(--primary);outline-offset:2px;
   }
   select.filter{flex:0 1 200px}
+  .date-sel{display:flex;gap:6px;margin-top:4px}
+  .date-sel select{flex:1 1 0;min-width:0;padding:10px 6px}
+  .date-sel select.year{flex:1.3 1 0}
+  .field-error{border-color:var(--danger)!important}
   .serial-filter{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:.85rem}
   .serial-filter input{width:84px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;font:inherit;color:var(--text)}
   button{font:inherit;cursor:pointer;border:none}
@@ -799,6 +803,101 @@
   var employeeView = document.getElementById('employee-view');
   var adminView = document.getElementById('admin-view');
 
+  // ---------- Date pickers (day / month / year selects) ----------
+  // iPhone date inputs fill today's date when tapped and closed, which saved
+  // wrong birth dates. Each date input is hidden and replaced by three selects;
+  // its .value still reads/writes "YYYY-MM-DD" (or '' when incomplete).
+  var AR_MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function makeDatePicker(input, minYear, maxYear){
+    if(!input || input._dateSel) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'date-sel';
+    function sel(cls, label, opts){
+      var el = document.createElement('select');
+      el.className = cls;
+      el.setAttribute('aria-label', label);
+      el.innerHTML = '<option value="">' + label + '</option>' + opts.join('');
+      wrap.appendChild(el);
+      return el;
+    }
+    var days = [], months = [], years = [];
+    for(var d = 1; d <= 31; d++) days.push('<option value="'+d+'">'+d+'</option>');
+    for(var m = 1; m <= 12; m++) months.push('<option value="'+m+'">'+m+' - '+AR_MONTHS[m-1]+'</option>');
+    for(var y = maxYear; y >= minYear; y--) years.push('<option value="'+y+'">'+y+'</option>');
+    var dSel = sel('day', 'اليوم', days), mSel = sel('month', 'الشهر', months), ySel = sel('year', 'السنة', years);
+    input.type = 'hidden';
+    input.parentNode.insertBefore(wrap, input.nextSibling);
+    input._dateSel = { day: dSel, month: mSel, year: ySel, wrap: wrap };
+    Object.defineProperty(input, 'value', {
+      configurable: true,
+      get: function(){
+        if(!dSel.value || !mSel.value || !ySel.value) return '';
+        return ySel.value + '-' + pad2(+mSel.value) + '-' + pad2(+dSel.value);
+      },
+      set: function(v){
+        var mt = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v || '');
+        if(mt && !ySel.querySelector('option[value="'+(+mt[1])+'"]')){
+          var o = document.createElement('option'); o.value = String(+mt[1]); o.textContent = String(+mt[1]); ySel.appendChild(o);
+        }
+        ySel.value = mt ? String(+mt[1]) : '';
+        mSel.value = mt ? String(+mt[2]) : '';
+        dSel.value = mt ? String(+mt[3]) : '';
+      }
+    });
+  }
+  // Partly filled (e.g. day and month without year) counts as an error.
+  function dateSelPartial(input){
+    var ds = input && input._dateSel; if(!ds) return false;
+    var n = [ds.day.value, ds.month.value, ds.year.value].filter(Boolean).length;
+    return n > 0 && n < 3;
+  }
+  function isRealDate(v){
+    var mt = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if(!mt) return false;
+    var dt = new Date(Date.UTC(+mt[1], +mt[2]-1, +mt[3]));
+    return dt.getUTCMonth() === +mt[2]-1 && dt.getUTCDate() === +mt[3];
+  }
+  (function(){
+    var thisYear = new Date().getFullYear();
+    ['f-birth','ef-birth'].forEach(function(id){ makeDatePicker(document.getElementById(id), 1920, thisYear); });
+    ['f-date','ef-date'].forEach(function(id){ makeDatePicker(document.getElementById(id), 2023, thisYear); });
+  })();
+
+  // ---------- Field checks shared by the admin and employee forms ----------
+  function toLatinDigits(v){
+    return String(v == null ? '' : v).replace(/[\u0660-\u0669]/g, function(c){ return c.charCodeAt(0) - 0x0660; })
+      .replace(/[\u06F0-\u06F9]/g, function(c){ return c.charCodeAt(0) - 0x06F0; });
+  }
+  function cleanPhone(v){ return toLatinDigits(v).replace(/[\s\-()]/g, ''); }
+  function parseFamily(v){
+    v = toLatinDigits(v).trim();
+    return v === '' ? null : (/^\d+$/.test(v) ? parseInt(v, 10) : NaN);
+  }
+  // Returns {msg, el} for the first problem, or null when everything is fine.
+  function checkMemberFields(f){
+    var today = new Date(); var todayStr = today.getFullYear() + '-' + pad2(today.getMonth()+1) + '-' + pad2(today.getDate());
+    var phone = cleanPhone(f.phone.value);
+    if(phone && !/^07\d{9}$/.test(phone)) return { msg: 'رقم الهاتف لازم يكون 11 رقم ويبدي بـ 07.', el: f.phone };
+    var fam = parseFamily(f.family.value);
+    if(fam !== null && (isNaN(fam) || fam < 1 || fam > 30)) return { msg: 'عدد أفراد الأسرة لازم يكون رقم من 1 إلى 30.', el: f.family };
+    if(dateSelPartial(f.birth)) return { msg: 'كمّل تاريخ الميلاد: اليوم والشهر والسنة.', el: f.birth._dateSel.day };
+    var b = f.birth.value;
+    if(b){
+      if(!isRealDate(b)) return { msg: 'تاريخ الميلاد غير صحيح (هذا اليوم ما موجود بهذا الشهر).', el: f.birth._dateSel.day };
+      if(b >= todayStr) return { msg: 'تاريخ الميلاد ما يصير يكون اليوم أو بالمستقبل.', el: f.birth._dateSel.year };
+    }
+    if(dateSelPartial(f.date)) return { msg: 'كمّل تاريخ الانتماء: اليوم والشهر والسنة.', el: f.date._dateSel.day };
+    if(f.date.value && !isRealDate(f.date.value)) return { msg: 'تاريخ الانتماء غير صحيح.', el: f.date._dateSel.day };
+    return null;
+  }
+  function flagField(el){
+    if(!el) return;
+    el.classList.add('field-error');
+    try{ el.focus(); }catch(_){}
+    var off = function(){ el.classList.remove('field-error'); el.removeEventListener('input', off); el.removeEventListener('change', off); };
+    el.addEventListener('input', off); el.addEventListener('change', off);
+  }
+
   var els = {
     statTotal: document.getElementById('stat-total'),
     statCenters: document.getElementById('stat-centers'),
@@ -1154,7 +1253,7 @@
   function updateStats(){
     els.statTotal.textContent = members.length;
     els.statCenters.textContent = distinctCenters().length;
-    var fam = members.reduce(function(sum,m){ return sum + (parseInt(m.familySize,10) || 0); }, 0);
+    var fam = members.reduce(function(sum,m){ var n = parseInt(m.familySize,10); return sum + (n >= 1 && n <= 30 ? n : 0); }, 0);
     els.statFamily.textContent = fam;
     els.statMale.textContent = members.filter(function(m){ return m.gender === 'male'; }).length;
     els.statFemale.textContent = members.filter(function(m){ return m.gender === 'female'; }).length;
@@ -1445,8 +1544,8 @@
       surname: els.fSurname.value.trim(),
       motherName: els.fMother.value.trim(),
       gender: els.fGender.value,
-      phone: els.fPhone.value.trim(),
-      familySize: els.fFamily.value === '' ? null : parseInt(els.fFamily.value, 10),
+      phone: cleanPhone(els.fPhone.value),
+      familySize: parseFamily(els.fFamily.value),
       residenceArea: els.fArea.value.trim(),
       occupation: els.fJob.value.trim(),
       votingCenter: els.fCenter.value.trim(),
@@ -1483,6 +1582,8 @@
     e.preventDefault();
     var name = els.fName.value.trim();
     if(!name){ els.fName.focus(); return; }
+    var bad = checkMemberFields({ phone: els.fPhone, family: els.fFamily, birth: els.fBirth, date: els.fDate });
+    if(bad){ showToast(bad.msg, 'error'); flagField(bad.el); return; }
     if(!dbAPI){ showToast('التخزين غير متاح بهذا العرض.', 'error'); return; }
     var existing = editingId ? members.find(function(m){ return m.id === editingId; }) : null;
     var payload = readFormPayload();
@@ -2049,7 +2150,7 @@
           var val = String(row[header]).trim();
           if(key === 'gender'){ val = (val === 'ذكر' || val.toLowerCase() === 'male') ? 'male' : (val === 'أنثى' || val.toLowerCase() === 'female') ? 'female' : ''; }
           if(key === 'status'){ val = STATUS_REVERSE[val] || ''; }
-          if(key === 'familySize'){ val = val === '' ? null : parseInt(val, 10); }
+          if(key === 'familySize'){ val = parseFamily(val); if(val === null || isNaN(val) || val < 1 || val > 30) val = null; }
           out[key] = val;
         });
         return out;
@@ -2183,6 +2284,8 @@
     e.preventDefault();
     var name = empEls.name.value.trim();
     if(!name){ empEls.name.focus(); return; }
+    var bad = checkMemberFields({ phone: empEls.phone, family: empEls.family, birth: empEls.birth, date: empEls.date });
+    if(bad){ showEmpToast(bad.msg, 'error'); flagField(bad.el); return; }
     if(!empPendingIdPhoto){
       showEmpToast('صورة الهوية إلزامية — ارفعها قبل الحفظ.', 'error');
       empEls.idPhoto.focus();
@@ -2194,8 +2297,8 @@
       surname: empEls.surname.value.trim(),
       motherName: empEls.mother.value.trim(),
       gender: empEls.gender.value,
-      phone: empEls.phone.value.trim(),
-      familySize: empEls.family.value === '' ? null : parseInt(empEls.family.value, 10),
+      phone: cleanPhone(empEls.phone.value),
+      familySize: parseFamily(empEls.family.value),
       residenceArea: empEls.area.value.trim(),
       occupation: empEls.job.value.trim(),
       votingCenter: empEls.center.value.trim(),
